@@ -1,31 +1,43 @@
-# Age of Doom • İlk zırh için iş bölümü
+# Age of Doom • İlk zırh için güncel iş bölümü
 
-[Kullanıcının 10 yeteneği](DOOM-V1-YETENEKLER.md) sabit. [Teknik inceleme](DOOM-V1-TEKNIK-KARAR.md) uygulama önerilerini içeriyor. İkinci kostüm kapsam dışında. Denge değerleri ve varsayılan tuşlar henüz kesinleşmedi.
+Bu sürüm fac8698’deki iş bölümünün ve Claude’a verilen genel Java kısıtının yerini alır. [10 yeteneğin adları, sırası ve işlevleri](DOOM-V1-YETENEKLER.md) sabittir. [Teknik incelemedeki](DOOM-V1-TEKNIK-KARAR.md) J numaraları korunur. Bu aşamada yalnız ilk kostüm yapılır.
 
-## Aynı anda başlayacak iki iş
+## Sorumluluklar
 
-- **Claude** kendi dalında `src/main/resources/heropacks/ageofdoom/` klasörünü yönetir. İlk teslim paket tanımı, `heroes/doom_v1.json`, dört zırh eşyası, geçici oyun içi görünüm ve Mystic Bolt şarj, bırakma, çarpma akışı. Dört parça `full` olur. Gerçek model hazır olana kadar geçici görünümü açıkça işaretle. İlk paketi Java eylemlerini beklemeden test edip pushla.
-- **Codex** kendi dalında `src/main/java/`, `src/client/java/`, `src/test/`, Gradle, Fabric ve mixin yapılandırmasını yönetir. İlk teslim Core paket denetimi, zırh çıkarma ve şarj iptali için J8, J1 hasar sırasının doğrulanması ve yerel HD modelin maske ile sağ kol aktarım denemesi. Blender kaynağı bu bilgisayarda. Kaynağı değiştirme veya depoya ekleme. Özel çizim gerekirse oyun için üretilen dosyalar `src/client/resources/assets/ageofdoom/` altında Codex’e ait olur.
-- **Model paylaşımı** — Codex HD aktarımının sonucunu ve bağlantı noktalarını paylaşır. Claude paket görünümünü, pelerini ve animasyonları bunlara uyarlar. Aynı gövde iki kez çizilmez. Tam bir alternatif model üretmeden önce ilk görünüm değerlendirilir.
+**Claude** 10 yeteneğin oynanışını, J1–J6 ve J9’u, tüm Core paketini, zırhı, 23 animasyonu, pelerini, paket efektlerini, tuşları ve Türkçe/İngilizce çevirileri üstlenir. Oynanışa ait Java eylemlerinin kimliklerini ve parametrelerini kendisi belirleyip belgeler. Tek ve çok oyunculu oynanış testlerini yapar, çalıştıramadıklarını belirtir.
 
-## Yetenek başına sorumluluk
+**Codex** kullanıcının yerel HD Blender modelini oyuna aktarır. J7 özel çizimleri ve J8 ortak temizliği, paket denetimini, Gradle yapılandırmasını, dalların birleştirilmesini ve performans testlerini üstlenir. Model kaynağı depoya eklenmez.
 
-| # | Yetenek | Claude · Core paketi ve animasyon | Codex · Java ve özel çizim |
+## Dosya sahipliği
+
+Java yolları `src/main/java/io/github/shady1545/ageofdoom/` ve `src/client/java/io/github/shady1545/ageofdoom/client/` köklerine göredir. Testlerde de aynı paket sınırları geçerlidir.
+
+| Sahip | Dosyalar |
+|---|---|
+| Claude | `src/main/resources/heropacks/ageofdoom/**`, ortak Java altında `gameplay/**` ve `mixin/gameplay/**`, istemcide `input/**`, `src/main/resources/ageofdoom.gameplay.mixins.json`, `src/client/resources/assets/ageofdoom/lang/**`, `docs/DOOM-V1-GAMEPLAY.md` |
+| Codex | Ortak Java altında `lifecycle/**` ve `visuals/**`, istemcide `render/**` ve `model/**`, istemci varlıklarında `lang/` dışındaki dosyalar, Gradle, paket denetimi ve entegrasyon testleri |
+| Claude, ilk bağlantılar | `AgeOfDoom.java`, `AgeOfDoomClient.java` ve `fabric.mod.json` içinde oynanış, tuş ve mixin kayıtları. Codex kendi bağlantılarını birleştirme sırasında ekler. |
+
+Claude J8 için her açık yeteneğin iptal ve temizlik işlemini kendi paketinde tutar. Codex set kaybı, ölüm, ayrılma ve boyut değişimi olaylarını tek yerden iletir. İptal, şarjlı saldırı veya fırlatma tetiklemez. Claude ilk teslimde J7 için gereken başlangıç, bitiş, çarpma ve iptal verilerini belgeler. Görsel mesajlarını Codex yönetir. Aynı hasar veya efekt iki kez üretilmez.
+
+## Yeteneklere göre görevler
+
+| # | Yetenek | Claude | Codex |
 |---|---|---|---|
-| 1 | Mystic Bolt | Şarj, mermi, çarpışma, avuç ve darbe efektleri | J7 hareketli yeşil-siyah küre, J8 iptal ve eşitleme |
-| 2 | Dark Teleportation | Hedef seçimi, güvenli ışınlanma, iki uçta siyah sis | Geçersiz hedef ve çok oyunculu test, gerekirse özel önizleme |
-| 3 | Mystic Barrier | Açma, tutma, kırılma animasyonları ve kafes | J1 fiziksel ve enerji koruması, yön ve kapasite |
-| 4 | Doom's Grasp | Kavrama, kaldırma ve fırlatma animasyonu, görsel bağ | J3 hedef, görüş hattı, yükseltme, fırlatma ve güvenli bırakma |
-| 5 | Mystic Blast | Kol açılma anı ve 360° dalga | J2 havada ve yerde Doom merkezli tek alan vuruşu |
-| 6 | Dimensional Exile | Portal açma, kapama ve sürgün animasyonu | J4 yalnız düşmanı güvenli konuma taşıma, J7 portal derinliği |
-| 7 | Energy Counter | Emme ve geri gönderim animasyonları, ışın efekti | J1 saldırganı bulma, emilim, tek yansıtma, J9 giriş |
-| 8 | Dark Shroud | Sis ve oyuncuların görüş etkisi | J6 canavar görüşü, J8 bölge temizliği |
-| 9 | Absolute Guard | Tek el duruşu, temas ve başarısızlık animasyonu | J1 zamanlama ve yön, J9 giriş |
-| 10 | Souls of the Damned | Çağırma, tutma, bitirme animasyonu ve zemin efektleri | J2/J5 hedef seçimi, tutma ve hasar, J7 ruh çizimi |
+| 1 | Mystic Bolt | Şarj, bırakma, mermi, isabet, avuç ve darbe efektleri | J7 yeşil-siyah küre çizimi, J8 iptal bağlantısı |
+| 2 | Dark Teleportation | Hedef, güvenli ışınlanma, başarısızlık, iki uçta siyah sis ve testler | HD modelin kaybolma ve dönüş senkronu |
+| 3 | Mystic Barrier | J1 fiziksel ve enerji koruması, kapasite, kafes ve darbe efektleri | HD modelle hizalama ve performans |
+| 4 | Doom's Grasp | J3 hedef seçimi, kavrama, kaldırma, fırlatma, güvenli bırakma ve görsel bağ | El bağlantı noktası ve J8 |
+| 5 | Mystic Blast | J2 havada ve yerde 360 derece alan hasarı, görüş kontrolü ve dalga | Kalabalık sahnede performans ölçümü |
+| 6 | Dimensional Exile | J4 düşman seçimi, güvenli sürgün, portal zamanlaması | J7 portal derinliği ve çizimi |
+| 7 | Energy Counter | J1 emme, saldırgana tek yansıtma, J9 giriş ve efektler | Yansıtma döngüsü için entegrasyon testi |
+| 8 | Dark Shroud | J6 oyuncu ve canavar görüşü, sis alanı ve duman | J8 ve düşük grafik ayarı testi |
+| 9 | Absolute Guard | J1 yön ve zamanlama, J9 giriş, tek el animasyonu, temas efekti | Birinci şahıs HD el hizası |
+| 10 | Souls of the Damned | J2/J5 düşman seçimi, yakalama, itmesiz aralıklı hasar ve çağırma | J7 ruhların çizimi ve J8 |
 
-## Birleştirme ve test
+## İlk teslim ve devam sırası
 
-1. Ortak kahraman kimliği `ageofdoom:doom_v1`. Claude paket içindeki dil dosyalarını, Codex ayrı tuşların istemci çevirilerini yönetir. Aynı kaynak yolu iki yerde tanımlanmaz. Java gerektiren her eylemin kimliği ve parametrelerini önce Codex belgeler. Claude karşılığı hazır olduğunda grafiğe bağlar.
-2. Claude ve Codex ayrı çalışma klasörlerinde kendi dallarına push eder. Aynı klasörde eş zamanlı dal değiştirilmez. Claude’un dalı `claude/great-cerf-20c0nu`, Codex’in dalı `codex/doom-v1-plan`. Codex iki dalı ayrı bir entegrasyon dalında birlikte sınar. Core JAR’ı değişmez.
-3. İlk ortak testte dört parçayla Doom etkinleşmeli. Mystic Bolt basılı tutunca büyümeli, bırakınca bir kez fırlamalı, zırh çıkarılınca iptal olmalı. İkinci oyuncu aynı küreyi görmeli. Birinci şahıs el animasyonu ve maske hizası kontrol edilmeli. Derleme, paket sorunları ve oyun içi sonuçlar ayrı kaydedilir.
-4. Sonraki sıra 2 ve 5, ardından 4, birlikte 3/7/9, sonra 8, 6 ve 10. Savunmada Absolute Guard → Energy Counter → Mystic Barrier. Tek vuruşta tek tüketim. Claude bu üçü için ikinci bir Core savunma mekanizması kurmaz. Her görsel tek kaynaktan oynatılır.
+1. Claude `claude/great-cerf-20c0nu` dalında `ageofdoom:doom_v1`, dört ayrı `full` zırh parçası, geçici görünüm ve şarjlı Mystic Bolt’u önce çalıştırır. J7 gelmeden geçici paket efekti kullanabilir. Ardından J9’u ve J1’in Core hasar sırasını doğrular. Savunma önceliği Absolute Guard → Energy Counter → Mystic Barrier. Bir vuruşta tek tüketim.
+2. Codex `codex/doom-v1-plan` dalında maske ve sağ kol aktarımını, paket denetimini ve J8’i hazırlar. Claude’un mermi verileriyle J7’yi bağlar. İki dal ayrı çalışma klasörlerinde geliştirilir. Her anlamlı adım kendi dalına push edilir.
+3. İlk ortak testte set etkinleşmeli, tutulan küre büyümeli, normal bırakmada bir kez fırlamalı, set kaybında iptal edilmeli. İkinci oyuncu tek küre görmeli. Claude oynanış sonuçlarını, Codex model hizasını ve birleşik derleme sonucunu kaydeder.
+4. Sonraki oynanış sırası 2 ve 5, ardından 4, birlikte 3/7/9, sonra 8, 6 ve 10. Codex ayrı entegrasyon dalında birleştirir. Ana dal ve Core JAR’ı bu planla değişmez.
