@@ -5,14 +5,7 @@
   "mastery": false,
   "suit_up": {"style": "plates", "ticks": 40, "ease": "in_out", "color": "4DFF9A", "fx": "suit_up"},
   "suit_down": {"style": "plates", "ticks": 24, "ease": "in", "color": "4DFF9A"},
-  "appearance": {
-    "mode": "skin",
-    "texture": "ageofdoom:textures/doom_v1.png",
-    "slim": false,
-    "hide": [],
-    "models": ["doom_suit"],
-    "body": {"cape": {"texture": "ageofdoom:textures/doom_cape.png", "width": 11, "length": 21}}
-  },
+  "appearance": {"mode": "skin", "texture": "ageofdoom:textures/doom_v1.png", "slim": false, "hide": [], "models": []},
   "stats": {"health": 80},
   "bars": [
     {
@@ -172,7 +165,7 @@
       "name": "ageofdoom.form.barrier",
       "when": {"test": "active", "ability": "mystic_barrier"},
       "priority": 1,
-      "appearance": {"models": ["doom_suit", "barrier_cage"]},
+      "appearance": {"models": ["barrier_cage"]},
       "transition": {"ticks": 4, "ease": "out", "swap": 0.0, "style": "none"}
     }
   ]

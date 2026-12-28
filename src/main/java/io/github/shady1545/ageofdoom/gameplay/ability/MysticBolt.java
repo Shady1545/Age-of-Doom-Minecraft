@@ -7,10 +7,9 @@ import io.github.shady1545.ageofdoom.gameplay.DoomIds;
 import io.github.shady1545.ageofdoom.gameplay.combat.DoomDamage;
 import io.github.shady1545.ageofdoom.gameplay.combat.Targeting;
 import io.github.shady1545.ageofdoom.gameplay.core.CoreBridge;
-import io.github.shady1545.ageofdoom.gameplay.event.DoomVisualListener.BoltEnd;
-import io.github.shady1545.ageofdoom.gameplay.event.DoomVisualListener.BoltFlight;
-import io.github.shady1545.ageofdoom.gameplay.event.DoomVisualListener.Visual;
-import io.github.shady1545.ageofdoom.gameplay.event.DoomVisuals;
+import io.github.shady1545.ageofdoom.gameplay.event.DoomMomentListener.BoltEnd;
+import io.github.shady1545.ageofdoom.gameplay.event.DoomMomentListener.BoltFlight;
+import io.github.shady1545.ageofdoom.gameplay.event.DoomMoments;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -64,7 +63,7 @@ public final class MysticBolt implements Ability {
         this.charges.put(doom.getUUID(), c);
         CoreBridge.animate(doom, this.id(), "bolt_charge", true);
         CoreBridge.sfx(doom.level(), "bolt_charge", doom.position(), 0.7f, 1.0f);
-        DoomVisuals.send(l -> l.boltChargeStarted(c.id(), doom, BOLT_FULL_CHARGE));
+        DoomMoments.send(l -> l.boltChargeStarted(c.id(), doom, BOLT_FULL_CHARGE));
     }
 
     @Override
@@ -74,11 +73,10 @@ public final class MysticBolt implements Ability {
             return;
         }
         ServerLevel level = doom.level();
-        long now = level.getGameTime();
-        float charge = c.amount(now);
+        float charge = c.amount(level.getGameTime());
         CoreBridge.animate(doom, this.id(), "bolt_throw", false);
         CoreBridge.cooldown(doom, this.id(), BOLT_COOLDOWN);
-        DoomVisuals.send(l -> l.boltChargeEnded(c.id(), doom, charge, null));
+        DoomMoments.send(l -> l.boltChargeEnded(c.id(), doom, charge, null));
 
         Vec3 eye = doom.getEyePosition();
         Vec3 hand = CoreBridge.mainHand(doom);
@@ -97,16 +95,15 @@ public final class MysticBolt implements Ability {
             way = doom.getLookAngle();
         }
         BoltFlight flight = new BoltFlight(c.id(), doom.getUUID(), level, origin, way.normalize().scale(BOLT_SPEED), charge,
-                lerp(BOLT_RADIUS_MIN, BOLT_RADIUS_MAX, charge), now, BOLT_LIFE);
+                lerp(BOLT_RADIUS_MIN, BOLT_RADIUS_MAX, charge), BOLT_LIFE);
         this.bolts.add(new Bolt(doom, flight, (float) lerp(BOLT_DAMAGE_MIN, BOLT_DAMAGE_MAX, charge)));
         CoreBridge.fx(doom, "bolt_muzzle", origin, null, 0.7f + 0.6f * charge);
         CoreBridge.sfx(level, "bolt_throw", origin, 1.0f, 1.15f - 0.3f * charge);
-        DoomVisuals.send(l -> l.boltLaunched(flight));
+        DoomMoments.send(l -> l.boltLaunched(doom, flight));
     }
 
     @Override
     public void tick(MinecraftServer server) {
-        boolean packOrb = !DoomVisuals.drawnElsewhere(Visual.BOLT_ORB);
         for (Map.Entry<UUID, Charge> e : this.charges.entrySet()) {
             ServerPlayer doom = server.getPlayerList().getPlayer(e.getKey());
             if (doom == null) {
@@ -114,7 +111,7 @@ public final class MysticBolt implements Ability {
             }
             long age = doom.level().getGameTime() - e.getValue().startTick();
             float amount = e.getValue().amount(doom.level().getGameTime());
-            if (packOrb && age % 2 == 0) {
+            if (age % 2 == 0) {
                 CoreBridge.fx(doom, "bolt_hand", doom.position(), null, 0.4f + 0.9f * amount);
             }
             if (age == BOLT_FULL_CHARGE) {
@@ -124,12 +121,12 @@ public final class MysticBolt implements Ability {
         }
         for (Bolt b : List.copyOf(this.bolts)) {
             if (this.bolts.contains(b)) {
-                this.advance(b, packOrb);
+                this.advance(b);
             }
         }
     }
 
-    private void advance(Bolt b, boolean packOrb) {
+    private void advance(Bolt b) {
         ServerLevel level = b.flight.level();
         Vec3 from = b.pos;
         Vec3 to = from.add(b.flight.velocity());
@@ -168,10 +165,6 @@ public final class MysticBolt implements Ability {
         b.pos = to;
         if (++b.age >= b.flight.lifeTicks()) {
             this.end(b, BoltEnd.EXPIRED, to);
-            return;
-        }
-        if (packOrb) {
-            CoreBridge.fx(b.owner, "bolt_orb", to, from, (float) (b.flight.radius() / BOLT_RADIUS_MAX));
         }
     }
 
@@ -183,7 +176,7 @@ public final class MysticBolt implements Ability {
             CoreBridge.fx(b.owner, "bolt_hit", at, null, 0.7f + 0.7f * b.flight.charge());
             CoreBridge.sfx(b.flight.level(), "bolt_hit", at, 1.0f, 1.1f - 0.3f * b.flight.charge());
         }
-        DoomVisuals.send(l -> l.boltEnded(b.flight, end, at));
+        DoomMoments.send(l -> l.boltEnded(b.flight, end, at));
     }
 
     /** Bolts in the air right now, for players who start watching late. */
@@ -201,7 +194,7 @@ public final class MysticBolt implements Ability {
         if (c != null) {
             CoreBridge.stopAnimation(doom, this.id(), "bolt_charge");
             float charge = c.amount(doom.level().getGameTime());
-            DoomVisuals.send(l -> l.boltChargeEnded(c.id(), doom, charge, reason));
+            DoomMoments.send(l -> l.boltChargeEnded(c.id(), doom, charge, reason));
         }
         if (reason == CancelReason.INTERRUPTED || reason == CancelReason.FAILED) {
             return; // an orb that already left the hand flies on

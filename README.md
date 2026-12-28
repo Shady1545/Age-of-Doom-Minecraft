@@ -1,6 +1,6 @@
 # Age of Doom
 
-Minecraft 26.3 için Fabric eklentisi. Mod kimliği `ageofdoom`. Şu an ortak ve istemci giriş noktaları hazır. Henüz oynanış içeriği yok.
+Minecraft 26.3 için Fabric eklentisi. Mod kimliği `ageofdoom`. HD zırh görünümü ve özel efekt altyapısı hazır. [Önizleme ve test adımları](docs/DOOM-V1-ENTEGRASYON.md) ile dört parçalı test seti kullanılabilir.
 
 ## Geliştirme
 
@@ -23,6 +23,4 @@ Normal oyun kurulumunda Fabric Loader 0.20.1 veya üstü, Fabric API 0.165.2+26.
 
 ## Devam notu
 
-İlk aşamada yalnızca proje iskeleti derlendi. Oyun içi açılış henüz doğrulanmadı. Sonraki aşamada önce Core ile istemci açılışını kontrol edin. İlk içerik hedefi Victor Von Doom’un ilk zırhlı hâli ve VFX çalışması. Backport kapsam dışında.
-
-Her anlamlı değişiklikte derlemeyi kontrol edin, bu notu güncelleyin ve ilgili dosyaları commit edip GitHub’a push edin. Yeni oturumda önce `git status -sb` ve `git log -3 --oneline` ile son durumu kontrol edin.
+Güncel [10 yetenek](docs/DOOM-V1-YETENEKLER.md) ve [iş bölümü](docs/DOOM-V1-IS-BOLUMU.md) geçerlidir. Ana oynanış paketi ayrı dalda geliştiriliyor. Bu daldaki normal JAR tek başına zırh eşyalarını eklemez. Test zırhı için `./gradlew previewJar` kullanın. Sonraki ortak adım gerçek paketi ve Mystic Bolt atışını [J7 ve J8](docs/DOOM-V1-ENTEGRASYON.md) ile birleştirmek.

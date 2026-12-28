@@ -37,3 +37,60 @@ processResources {
     inputs.properties(metadata)
     filesMatching('fabric.mod.json') { expand(metadata) }
 }
+
+sourceSets {
+    verification {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+def doomPack = file('src/main/resources/heropacks/ageofdoom')
+def registerDoomCheck = { String name, String mode ->
+    tasks.register(name, JavaExec) {
+        group = 'verification'
+        dependsOn verificationClasses
+        classpath = sourceSets.verification.runtimeClasspath
+        mainClass = 'io.github.shady1545.ageofdoom.DoomChecks'
+        args mode, doomPack.absolutePath, file('src/client/resources/assets/ageofdoom').absolutePath
+        workingDir layout.buildDirectory.get().asFile
+    }
+}
+def verifyDoom = registerDoomCheck('verifyDoom', 'test')
+def validateDoomPack = registerDoomCheck('validateDoomPack', 'pack')
+check {
+    dependsOn verifyDoom
+    if (doomPack.exists()) dependsOn validateDoomPack
+    else doLast { logger.lifecycle('Doom gameplay pack absent. Run validateDoomPack after integrating the pack.') }
+}
+
+// Explicit local preview only. The normal JAR never includes the temporary equipment.
+tasks.register('previewJar', Jar) {
+    group = 'build'
+    description = 'Package the isolated four-piece armor preview without gameplay.'
+    dependsOn jar, verifyDoom
+    archiveClassifier = 'armor-preview'
+    from(zipTree(tasks.named('jar').get().archiveFile)) {
+        exclude 'heropacks/ageofdoom/**'
+    }
+    from 'src/preview/resources'
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+
+// Run only with: gradlew -PvisualTest runClient
+if (providers.gradleProperty('visualTest').isPresent()) {
+    if (doomPack.exists()) throw new GradleException('Use the isolated preview branch for the fixture test.')
+    sourceSets.client.java.srcDir('src/visualTest/java')
+    sourceSets.main.resources.srcDir('src/preview/resources')
+    processResources {
+        filesMatching('fabric.mod.json') {
+            filter { line -> line.replace('"entrypoints": {',
+                '"entrypoints": {"fabric-client-gametest":["io.github.shady1545.ageofdoom.client.render.VisualTest"],') }
+        }
+    }
+    jar { doFirst { throw new GradleException('Never package visual test classes') } }
+    tasks.named('runClient') {
+        systemProperty 'fabric.client.gametest', 'true'
+        systemProperty 'fabric.client.gametest.modid', 'ageofdoom'
+        systemProperty 'fabric.client.gametest.testModResourcesPath', file('src/visualTest').absolutePath
+    }
+}

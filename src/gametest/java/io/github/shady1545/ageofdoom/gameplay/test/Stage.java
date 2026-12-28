@@ -4,7 +4,9 @@ import com.mojang.authlib.GameProfile;
 import io.github.shady1545.ageofdoom.gameplay.DoomIds;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -16,6 +18,8 @@ import mvhc.runtime.Live;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
+import net.minecraft.network.DisconnectionDetails;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -45,6 +49,7 @@ final class Stage {
     final GameTestHelper helper;
     final ServerLevel level;
     private final List<ServerPlayer> players = new ArrayList<>();
+    private final Map<ServerPlayer, Connection> connections = new HashMap<>();
 
     Stage(GameTestHelper helper) {
         this.helper = helper;
@@ -106,6 +111,7 @@ final class Stage {
         p.teleportTo(this.level, pos.x, pos.y, pos.z, Set.of(), 0.0f, 0.0f, true);
         p.tickCount = 200; // not "just joined" for the health rule
         this.players.add(p);
+        this.connections.put(p, connection);
         return p;
     }
 
@@ -208,7 +214,9 @@ final class Stage {
 
     void leave(ServerPlayer p) {
         this.players.remove(p);
-        this.level.getServer().getPlayerList().remove(p);
+        Connection connection = this.connections.remove(p);
+        connection.disconnect(new DisconnectionDetails(Component.literal("test over")));
+        connection.handleDisconnection(); // same path as a real player leaving, with Fabric's disconnect event
     }
 
     void done() {

@@ -7,8 +7,7 @@ import io.github.shady1545.ageofdoom.gameplay.DoomGameplay;
 import io.github.shady1545.ageofdoom.gameplay.DoomIds;
 import io.github.shady1545.ageofdoom.gameplay.combat.Targeting;
 import io.github.shady1545.ageofdoom.gameplay.core.CoreBridge;
-import io.github.shady1545.ageofdoom.gameplay.event.DoomVisualListener.Visual;
-import io.github.shady1545.ageofdoom.gameplay.event.DoomVisuals;
+import io.github.shady1545.ageofdoom.gameplay.event.DoomMoments;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -63,7 +62,7 @@ public final class DimensionalExile implements Ability {
         CoreBridge.cooldown(doom, this.id(), EXILE_COOLDOWN);
         CoreBridge.animate(doom, this.id(), "exile_tear", false);
         CoreBridge.sfx(level, "exile_open", entry, 1.0f, 1.0f);
-        DoomVisuals.send(l -> l.portalStarted(p.id(), doom, target, entry, out, EXILE_WINDUP));
+        DoomMoments.send(l -> l.portalStarted(p.id(), doom, target, entry, EXILE_WINDUP));
     }
 
     /** Loaded, safe ground at the wanted distance from Doom, first behind the target as seen from him. */
@@ -106,11 +105,10 @@ public final class DimensionalExile implements Ability {
 
     @Override
     public void tick(MinecraftServer server) {
-        boolean pack = !DoomVisuals.drawnElsewhere(Visual.PORTAL);
         for (Map.Entry<UUID, Portal> e : List.copyOf(this.portals.entrySet())) {
             ServerPlayer doom = server.getPlayerList().getPlayer(e.getKey());
             if (doom != null && this.portals.get(e.getKey()) == e.getValue()) {
-                this.pull(doom, e.getValue(), pack);
+                this.pull(doom, e.getValue());
             }
         }
         if (!this.immune.isEmpty() && server.getTickCount() % 100 == 0) {
@@ -119,7 +117,7 @@ public final class DimensionalExile implements Ability {
         }
     }
 
-    private void pull(ServerPlayer doom, Portal p, boolean pack) {
+    private void pull(ServerPlayer doom, Portal p) {
         LivingEntity target = p.target();
         long left = p.closesAt() - p.level().getGameTime();
         if (!target.isAlive() || target.isRemoved() || target.level() != p.level()
@@ -134,9 +132,8 @@ public final class DimensionalExile implements Ability {
             Vec3 back = p.entry().subtract(target.position()).multiply(1.0, 0.0, 1.0).scale(0.4);
             target.setDeltaMovement(back.x, Math.min(0.0, target.getDeltaMovement().y), back.z);
             target.syncVelocity = true;
-            if (pack && left % 4 == 0) {
-                float grown = 0.4f + 0.6f * (1.0f - (float) left / EXILE_WINDUP);
-                CoreBridge.fx(doom, "exile_portal", p.entry().add(0.0, 0.05, 0.0), null, grown * Math.max(1.0f, target.getBbWidth()));
+            if (left % 4 == 0) {
+                CoreBridge.fx(doom, "exile_pull", p.entry(), null, Math.max(1.0f, target.getBbWidth()));
             }
             if (left == EXILE_WINDUP / 2) {
                 CoreBridge.animate(doom, this.id(), "exile_press", false);
@@ -161,7 +158,7 @@ public final class DimensionalExile implements Ability {
         this.immune.put(target.getUUID(), p.level().getServer().overworld().getGameTime() + EXILE_IMMUNITY);
         CoreBridge.fx(target, "exile_exit", exit.add(0.0, 0.05, 0.0), null, Math.max(1.0f, target.getBbWidth()));
         CoreBridge.sfx(p.level(), "exile_close", exit, 0.9f, 1.2f);
-        DoomVisuals.send(l -> l.portalEnded(p.id(), doom, exit, null));
+        DoomMoments.send(l -> l.portalEnded(p.id(), doom, target, exit, null));
     }
 
     @Override
@@ -171,7 +168,7 @@ public final class DimensionalExile implements Ability {
             return;
         }
         CoreBridge.stopAnimation(doom, this.id(), "exile_tear");
-        DoomVisuals.send(l -> l.portalEnded(p.id(), doom, p.exit(), reason));
+        DoomMoments.send(l -> l.portalEnded(p.id(), doom, p.target(), null, reason));
     }
 
     @Override

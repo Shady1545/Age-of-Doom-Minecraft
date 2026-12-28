@@ -1,0 +1,11 @@
+{
+  "name": "Doom Leggings",
+  "hero": "ageofdoom:doom_v1",
+  "kind": "armor",
+  "id": "test_legs",
+  "slot": "legs",
+  "suit_grant": "full",
+  "armor": {
+    "render_mode": "none"
+  }
+}

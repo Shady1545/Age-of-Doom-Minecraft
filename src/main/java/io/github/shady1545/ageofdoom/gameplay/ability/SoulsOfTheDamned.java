@@ -8,8 +8,7 @@ import io.github.shady1545.ageofdoom.gameplay.DoomIds;
 import io.github.shady1545.ageofdoom.gameplay.combat.DoomDamage;
 import io.github.shady1545.ageofdoom.gameplay.combat.Targeting;
 import io.github.shady1545.ageofdoom.gameplay.core.CoreBridge;
-import io.github.shady1545.ageofdoom.gameplay.event.DoomVisualListener.Visual;
-import io.github.shady1545.ageofdoom.gameplay.event.DoomVisuals;
+import io.github.shady1545.ageofdoom.gameplay.event.DoomMoments;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -77,10 +76,9 @@ public final class SoulsOfTheDamned implements Ability {
                 this.release(doom);
             }
         }
-        boolean pack = !DoomVisuals.drawnElsewhere(Visual.SOULS);
         for (Soul s : List.copyOf(this.souls)) {
             if (this.souls.contains(s)) {
-                this.haunt(s, pack);
+                this.haunt(s);
             }
         }
     }
@@ -95,14 +93,14 @@ public final class SoulsOfTheDamned implements Ability {
             int travel = 6 + (int) Math.ceil(from.distanceTo(Targeting.center(target)) / SOULS_SPEED);
             Soul s = new Soul(doom, target, from, travel);
             this.souls.add(s);
-            DoomVisuals.send(l -> l.soulStarted(s.id, doom, target, from, travel, SOULS_BIND));
+            DoomMoments.send(l -> l.soulStarted(s.id, doom, target, from, travel));
         }
         if (count > 0) {
             CoreBridge.animate(doom, this.id(), "souls_command", true);
         }
     }
 
-    private void haunt(Soul s, boolean pack) {
+    private void haunt(Soul s) {
         long now = s.level.getGameTime();
         if (!s.target.isAlive() || s.target.isRemoved() || s.target.level() != s.level
                 || !CoreBridge.hostile(s.owner, s.target, this.id())) {
@@ -111,18 +109,16 @@ public final class SoulsOfTheDamned implements Ability {
         }
         Vec3 body = Targeting.center(s.target);
         if (now < s.arrivesAt) {
-            if (pack) {
-                double way = (double) (now - s.startedAt) / (s.arrivesAt - s.startedAt);
-                Vec3 at = s.from.lerp(body, way).add(0.0, Math.sin(Math.PI * way) * 1.6, 0.0);
-                CoreBridge.fx(s.owner, "soul_flight", at, null, 1.0f);
-            }
+            double way = (double) (now - s.startedAt) / (s.arrivesAt - s.startedAt);
+            Vec3 at = s.from.lerp(body, way).add(0.0, Math.sin(Math.PI * way) * 1.6, 0.0);
+            CoreBridge.fx(s.owner, "soul_flight", at, null, 1.0f);
             return;
         }
         if (now == s.arrivesAt) {
             s.anchor = s.target.position();
             CoreBridge.fx(s.owner, "soul_seize", body, null, Math.max(0.8f, s.target.getBbWidth()));
             CoreBridge.sfx(s.level, "soul_seize", body, 0.8f, 1.0f);
-            DoomVisuals.send(l -> l.soulBound(s.id, s.owner, s.target));
+            DoomMoments.send(l -> l.soulBound(s.id, s.owner, s.target, SOULS_BIND));
         }
         if (now >= s.leavesAt) {
             this.end(s, null);
@@ -145,9 +141,6 @@ public final class SoulsOfTheDamned implements Ability {
         if (age > 0 && age % SOULS_DAMAGE_EVERY == 0) {
             DoomDamage.soul(s.owner, s.target, SOULS_DAMAGE);
         }
-        if (pack && age % 5 == 0) {
-            CoreBridge.fx(s.owner, "soul_hold", body, null, Math.max(0.8f, s.target.getBbWidth()));
-        }
     }
 
     private void end(Soul s, CancelReason reason) {
@@ -155,7 +148,7 @@ public final class SoulsOfTheDamned implements Ability {
             return;
         }
         Vec3 at = Targeting.center(s.target);
-        DoomVisuals.send(l -> l.soulEnded(s.id, s.owner.getUUID(), at, reason));
+        DoomMoments.send(l -> l.soulEnded(s.id, s.owner.getUUID(), at, reason));
         if (reason == null) {
             CoreBridge.fx(s.owner, "soul_leave", at, null, 1.0f);
         }

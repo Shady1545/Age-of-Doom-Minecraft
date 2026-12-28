@@ -4,11 +4,14 @@
   "version": "${version}",
   "name": "Age of Doom",
   "environment": "*",
+  "mixins": [
+    "ageofdoom.gameplay.mixins.json",
+    {"config": "ageofdoom.model.mixins.json", "environment": "client"}
+  ],
   "entrypoints": {
     "main": ["io.github.shady1545.ageofdoom.AgeOfDoom"],
     "client": ["io.github.shady1545.ageofdoom.client.AgeOfDoomClient"]
   },
-  "mixins": ["ageofdoom.gameplay.mixins.json"],
   "depends": {
     "minecraft": "${minecraft}",
     "java": ">=25",

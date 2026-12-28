@@ -7,7 +7,7 @@ import io.github.shady1545.ageofdoom.gameplay.DoomGameplay;
 import io.github.shady1545.ageofdoom.gameplay.DoomIds;
 import io.github.shady1545.ageofdoom.gameplay.combat.Targeting;
 import io.github.shady1545.ageofdoom.gameplay.core.CoreBridge;
-import io.github.shady1545.ageofdoom.gameplay.event.DoomVisuals;
+import io.github.shady1545.ageofdoom.gameplay.event.DoomMoments;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,7 +51,7 @@ public final class DarkTeleportation implements Ability {
         CoreBridge.fx(doom, "teleport_out", Targeting.center(doom), null, 1.0f);
         CoreBridge.fx(doom, "teleport_mark", to, null, 1.0f);
         CoreBridge.sfx(level, "teleport_out", from, 1.0f, 1.0f);
-        DoomVisuals.send(l -> l.teleportStarted(j.id(), doom, from, to, TELEPORT_VANISH));
+        DoomMoments.send(l -> l.teleportStarted(j.id(), doom, from, to, TELEPORT_VANISH));
     }
 
     private Vec3 goal(ServerPlayer doom) {
@@ -108,7 +108,7 @@ public final class DarkTeleportation implements Ability {
         CoreBridge.animate(doom, this.id(), "teleport_appear", false);
         CoreBridge.fx(doom, "teleport_in", to.add(0.0, 1.0, 0.0), null, 1.0f);
         CoreBridge.sfx(level, "teleport_in", to, 1.0f, 1.0f);
-        DoomVisuals.send(l -> l.teleportEnded(j.id(), doom, null));
+        DoomMoments.send(l -> l.teleportEnded(j.id(), doom, null));
     }
 
     @Override
@@ -118,7 +118,7 @@ public final class DarkTeleportation implements Ability {
             return;
         }
         CoreBridge.stopAnimation(doom, this.id(), "teleport_vanish");
-        DoomVisuals.send(l -> l.teleportEnded(j.id(), doom, reason));
+        DoomMoments.send(l -> l.teleportEnded(j.id(), doom, reason));
     }
 
     @Override

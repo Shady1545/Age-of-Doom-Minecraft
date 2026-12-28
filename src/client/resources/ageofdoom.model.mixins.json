@@ -1,0 +1,6 @@
+{
+  "required": true,
+  "package": "io.github.shady1545.ageofdoom.client.model.mixin",
+  "client": ["DoomBodyMixin", "DoomHandMixin"],
+  "injectors": {"defaultRequire": 1}
+}

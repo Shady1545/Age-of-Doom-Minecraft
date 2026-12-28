@@ -3,8 +3,8 @@ package io.github.shady1545.ageofdoom.gameplay.test;
 import io.github.shady1545.ageofdoom.gameplay.DoomBalance;
 import io.github.shady1545.ageofdoom.gameplay.DoomGameplay;
 import io.github.shady1545.ageofdoom.gameplay.DoomIds;
-import io.github.shady1545.ageofdoom.gameplay.event.DoomVisualListener;
-import io.github.shady1545.ageofdoom.gameplay.event.DoomVisuals;
+import io.github.shady1545.ageofdoom.gameplay.event.DoomMomentListener;
+import io.github.shady1545.ageofdoom.gameplay.event.DoomMoments;
 import java.util.ArrayList;
 import java.util.List;
 import mvhc.status.Status;
@@ -20,14 +20,14 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.PlayerTeam;
 
 public final class AttackTests {
-    /** Counts what a renderer would be told about one player. */
-    private static final class Watch implements DoomVisualListener {
+    /** Counts what a listener is told about one player. */
+    private static final class Watch implements DoomMomentListener {
         final ServerPlayer who;
         final List<String> seen = new ArrayList<>();
 
         Watch(ServerPlayer who) {
             this.who = who;
-            DoomVisuals.register(this);
+            DoomMoments.register(this);
         }
 
         @Override
@@ -38,8 +38,8 @@ public final class AttackTests {
         }
 
         @Override
-        public void boltLaunched(BoltFlight f) {
-            if (f.owner().equals(this.who.getUUID())) {
+        public void boltLaunched(ServerPlayer owner, BoltFlight f) {
+            if (owner == this.who) {
                 this.seen.add("launch");
             }
         }
@@ -80,7 +80,7 @@ public final class AttackTests {
         s.after(Stage.READY + 80, () -> {
             s.near(DoomBalance.BOLT_DAMAGE_MAX, 100.0f - first[0] - golem.getHealth(), 0.5, "damage of a full bolt");
             s.check(watch.seen.size() == 6, () -> "letting go twice must launch once, was " + watch.seen);
-            DoomVisuals.unregister(watch);
+            DoomMoments.unregister(watch);
             s.done();
         });
     }
@@ -105,7 +105,7 @@ public final class AttackTests {
         s.after(Stage.READY + 20, () -> {
             s.near(20, friend.getHealth(), 0.01, "friend in the way, health");
             s.check(husk.getHealth() < 20.0f, () -> "the bolt must pass the friend and hit the husk, was " + watch.seen);
-            DoomVisuals.unregister(watch);
+            DoomMoments.unregister(watch);
             husk.setHealth(20.0f);
             s.wall(6);
         });
@@ -126,7 +126,7 @@ public final class AttackTests {
         s.after(Stage.READY + 12, () -> Stage.key(doom, DoomIds.MYSTIC_BOLT, false));
         s.after(Stage.READY + 16, () -> {
             s.check(watch.seen.equals(List.of("charge")), () -> "a stun must not launch the bolt, was " + watch.seen);
-            DoomVisuals.unregister(watch);
+            DoomMoments.unregister(watch);
             s.done();
         });
     }
