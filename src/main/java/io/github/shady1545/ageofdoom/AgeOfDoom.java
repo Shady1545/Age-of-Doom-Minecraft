@@ -1,5 +1,6 @@
 package io.github.shady1545.ageofdoom;
 
+import io.github.shady1545.ageofdoom.gameplay.DoomGameplay;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -10,6 +11,7 @@ public final class AgeOfDoom implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        DoomGameplay.init();
         LOGGER.info("Age of Doom initialized");
     }
 }

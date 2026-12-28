@@ -1,0 +1,16 @@
+{
+  "layers": [
+    {
+      "kind": "shockwave",
+      "anchor": "point",
+      "start_radius": 0.9,
+      "end_radius": 0.5,
+      "thickness": 0.12,
+      "color": "4DFF9A",
+      "color_end": "1FA35B",
+      "duration": 12,
+      "ease": "in",
+      "start": 0
+    }
+  ]
+}

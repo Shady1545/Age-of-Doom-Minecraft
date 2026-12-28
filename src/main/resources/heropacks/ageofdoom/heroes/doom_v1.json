@@ -1,0 +1,179 @@
+{
+  "name": "ageofdoom.hero.doom_v1",
+  "description": "ageofdoom.hero.doom_v1.description",
+  "color": "2FC477",
+  "mastery": false,
+  "suit_up": {"style": "plates", "ticks": 40, "ease": "in_out", "color": "4DFF9A", "fx": "suit_up"},
+  "suit_down": {"style": "plates", "ticks": 24, "ease": "in", "color": "4DFF9A"},
+  "appearance": {
+    "mode": "skin",
+    "texture": "ageofdoom:textures/doom_v1.png",
+    "slim": false,
+    "hide": [],
+    "models": ["doom_suit"],
+    "body": {"cape": {"texture": "ageofdoom:textures/doom_cape.png", "width": 11, "length": 21}}
+  },
+  "stats": {"health": 80},
+  "bars": [
+    {
+      "id": "energy",
+      "name": "ageofdoom.bar.energy",
+      "max": 250,
+      "color": "2FC477",
+      "regen": 15,
+      "delay": 1.5,
+      "start": 250
+    },
+    {
+      "id": "barrier",
+      "name": "ageofdoom.bar.barrier",
+      "max": 200,
+      "color": "C9FFE0",
+      "regen": 8,
+      "delay": 5,
+      "start": 200
+    }
+  ],
+  "powers": [
+    {
+      "id": "doom",
+      "name": "ageofdoom.set.doom",
+      "abilities": [
+        {
+          "id": "mystic_bolt",
+          "name": "ageofdoom.move.mystic_bolt",
+          "description": "ageofdoom.move.mystic_bolt.description",
+          "icon": "core",
+          "mode": "hold",
+          "cost": {"bar": "energy", "amount": 12}
+        },
+        {
+          "id": "dark_teleportation",
+          "name": "ageofdoom.move.dark_teleportation",
+          "description": "ageofdoom.move.dark_teleportation.description",
+          "icon": "swap",
+          "cost": {"bar": "energy", "amount": 30},
+          "graph": {
+            "nodes": [
+              {"id": "n1", "type": "on_use", "x": 20, "y": 30, "params": {}},
+              {"id": "n2", "type": "native", "x": 140, "y": 30, "params": {"action": "ageofdoom:dark_teleportation"}}
+            ],
+            "links": [{"from": "n1", "port": "out", "to": "n2"}]
+          }
+        },
+        {
+          "id": "mystic_barrier",
+          "name": "ageofdoom.move.mystic_barrier",
+          "description": "ageofdoom.move.mystic_barrier.description",
+          "icon": "shield",
+          "mode": "toggle",
+          "cost": {"bar": "energy", "amount": 10},
+          "requires": {"test": "bar", "bar": "barrier", "op": ">=", "value": 1},
+          "while_active": {"drain": {"bar": "energy", "per_second": 6}}
+        },
+        {
+          "id": "dooms_grasp",
+          "name": "ageofdoom.move.dooms_grasp",
+          "description": "ageofdoom.move.dooms_grasp.description",
+          "icon": "hand",
+          "mode": "hold",
+          "cost": {"bar": "energy", "amount": 30}
+        },
+        {
+          "id": "mystic_blast",
+          "name": "ageofdoom.move.mystic_blast",
+          "description": "ageofdoom.move.mystic_blast.description",
+          "icon": "burst",
+          "cost": {"bar": "energy", "amount": 50},
+          "graph": {
+            "nodes": [
+              {"id": "n1", "type": "on_use", "x": 20, "y": 30, "params": {}},
+              {"id": "n2", "type": "native", "x": 140, "y": 30, "params": {"action": "ageofdoom:mystic_blast"}}
+            ],
+            "links": [{"from": "n1", "port": "out", "to": "n2"}]
+          }
+        },
+        {
+          "id": "dimensional_exile",
+          "name": "ageofdoom.move.dimensional_exile",
+          "description": "ageofdoom.move.dimensional_exile.description",
+          "icon": "swirl",
+          "cost": {"bar": "energy", "amount": 60},
+          "graph": {
+            "nodes": [
+              {"id": "n1", "type": "on_use", "x": 20, "y": 30, "params": {}},
+              {"id": "n2", "type": "native", "x": 140, "y": 30, "params": {"action": "ageofdoom:dimensional_exile"}}
+            ],
+            "links": [{"from": "n1", "port": "out", "to": "n2"}]
+          }
+        },
+        {
+          "id": "energy_counter",
+          "name": "ageofdoom.move.energy_counter",
+          "description": "ageofdoom.move.energy_counter.description",
+          "icon": "disc",
+          "cost": {"bar": "energy", "amount": 25},
+          "graph": {
+            "nodes": [
+              {"id": "n1", "type": "on_use", "x": 20, "y": 30, "params": {}},
+              {"id": "n2", "type": "native", "x": 140, "y": 30, "params": {"action": "ageofdoom:energy_counter"}}
+            ],
+            "links": [{"from": "n1", "port": "out", "to": "n2"}]
+          }
+        },
+        {
+          "id": "dark_shroud",
+          "name": "ageofdoom.move.dark_shroud",
+          "description": "ageofdoom.move.dark_shroud.description",
+          "icon": "cloud",
+          "cost": {"bar": "energy", "amount": 45},
+          "graph": {
+            "nodes": [
+              {"id": "n1", "type": "on_use", "x": 20, "y": 30, "params": {}},
+              {"id": "n2", "type": "native", "x": 140, "y": 30, "params": {"action": "ageofdoom:dark_shroud"}}
+            ],
+            "links": [{"from": "n1", "port": "out", "to": "n2"}]
+          }
+        },
+        {
+          "id": "absolute_guard",
+          "name": "ageofdoom.move.absolute_guard",
+          "description": "ageofdoom.move.absolute_guard.description",
+          "icon": "guard",
+          "cost": {"bar": "energy", "amount": 10},
+          "graph": {
+            "nodes": [
+              {"id": "n1", "type": "on_use", "x": 20, "y": 30, "params": {}},
+              {"id": "n2", "type": "native", "x": 140, "y": 30, "params": {"action": "ageofdoom:absolute_guard"}}
+            ],
+            "links": [{"from": "n1", "port": "out", "to": "n2"}]
+          }
+        },
+        {
+          "id": "souls_of_the_damned",
+          "name": "ageofdoom.move.souls_of_the_damned",
+          "description": "ageofdoom.move.souls_of_the_damned.description",
+          "icon": "tentacle",
+          "cost": {"bar": "energy", "amount": 90},
+          "graph": {
+            "nodes": [
+              {"id": "n1", "type": "on_use", "x": 20, "y": 30, "params": {}},
+              {"id": "n2", "type": "native", "x": 140, "y": 30, "params": {"action": "ageofdoom:souls_of_the_damned"}}
+            ],
+            "links": [{"from": "n1", "port": "out", "to": "n2"}]
+          }
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "barrier",
+      "name": "ageofdoom.form.barrier",
+      "when": {"test": "active", "ability": "mystic_barrier"},
+      "priority": 1,
+      "appearance": {"models": ["doom_suit", "barrier_cage"]},
+      "transition": {"ticks": 4, "ease": "out", "swap": 0.0, "style": "none"}
+    }
+  ]
+}

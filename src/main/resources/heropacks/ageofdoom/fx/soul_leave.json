@@ -1,0 +1,37 @@
+{
+  "layers": [
+    {
+      "kind": "emitter",
+      "anchor": "point",
+      "sprite": "soul",
+      "shape": "sphere",
+      "radius": 0.4,
+      "count": 6,
+      "speed": 0.02,
+      "color": "4DFF9A",
+      "color_end": "0A140E",
+      "size": 0.6,
+      "size_end": 0.1,
+      "life": 18,
+      "duration": 2,
+      "vy": -0.08
+    },
+    {
+      "kind": "emitter",
+      "anchor": "point",
+      "sprite": "ink",
+      "shape": "sphere",
+      "radius": 0.5,
+      "count": 10,
+      "speed": 0.02,
+      "color": "0A140E",
+      "color_end": "040705",
+      "size": 0.6,
+      "size_end": 0.2,
+      "life": 16,
+      "duration": 2,
+      "render_mode": "blend",
+      "vy": -0.06
+    }
+  ]
+}

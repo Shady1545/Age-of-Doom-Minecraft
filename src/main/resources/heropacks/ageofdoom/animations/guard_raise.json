@@ -1,0 +1,12 @@
+{
+  "length": 10,
+  "loop": false,
+  "mode": "replace",
+  "bones": {
+    "right_arm": [
+      {"t": 0, "rot": [0, 0, 0], "pos": [0, 0, 0], "ease": "in_out", "bend": 8},
+      {"t": 3, "rot": [-92, -4, 0], "pos": [0, 0, 0], "ease": "out", "bend": 10},
+      {"t": 10, "rot": [-90, -4, 0], "pos": [0, 0, 0], "ease": "hold", "bend": 12}
+    ]
+  }
+}

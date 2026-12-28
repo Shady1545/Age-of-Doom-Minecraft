@@ -1,0 +1,19 @@
+{
+  "layers": [
+    {
+      "kind": "emitter",
+      "anchor": "right_arm",
+      "sprite": "ring",
+      "shape": "sphere",
+      "radius": 0.02,
+      "count": 1,
+      "speed": 0,
+      "color": "F2FFF6",
+      "color_end": "4DFF9A",
+      "size": 0.7,
+      "size_end": 0.2,
+      "life": 6,
+      "duration": 1
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "layers": [
+    {
+      "kind": "shockwave",
+      "anchor": "ground",
+      "start_radius": 0.2,
+      "end_radius": 2.4,
+      "thickness": 0.4,
+      "color": "4DFF9A",
+      "color_end": "0A140E",
+      "duration": 10,
+      "ease": "out",
+      "start": 0
+    },
+    {
+      "kind": "emitter",
+      "anchor": "point",
+      "sprite": "dust",
+      "shape": "sphere",
+      "radius": 0.4,
+      "count": 18,
+      "speed": 0.18,
+      "color": "6B7568",
+      "color_end": "3A423A",
+      "size": 0.6,
+      "size_end": 1.1,
+      "life": 18,
+      "duration": 2,
+      "render_mode": "blend"
+    },
+    {"kind": "shake", "anchor": "point", "scale": 0.5, "duration": 6}
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "layers": [
+    {
+      "kind": "shockwave",
+      "anchor": "feet",
+      "start_radius": 0.4,
+      "end_radius": 9.0,
+      "thickness": 1.6,
+      "color": "0A140E",
+      "color_end": "040705",
+      "duration": 22,
+      "ease": "out",
+      "start": 0,
+      "additive": false,
+      "alpha": 0.75,
+      "alpha_end": 0.0
+    },
+    {
+      "kind": "emitter",
+      "anchor": "feet",
+      "sprite": "ink",
+      "shape": "ring",
+      "radius": 1.0,
+      "count": 40,
+      "speed": 0.36,
+      "color": "0A140E",
+      "color_end": "040705",
+      "size": 1.2,
+      "size_end": 2.0,
+      "life": 24,
+      "duration": 3,
+      "render_mode": "blend"
+    },
+    {
+      "kind": "emitter",
+      "anchor": "feet",
+      "sprite": "wisp",
+      "shape": "ring",
+      "radius": 1.0,
+      "count": 12,
+      "speed": 0.3,
+      "color": "4DFF9A",
+      "color_end": "1FA35B",
+      "size": 0.3,
+      "size_end": 0.05,
+      "life": 18,
+      "duration": 2
+    }
+  ]
+}

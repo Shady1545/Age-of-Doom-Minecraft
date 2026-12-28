@@ -1,0 +1,38 @@
+{
+  "layers": [
+    {"kind": "smoke", "anchor": "point", "count": 22, "color": "0A140E", "scale": 2.2, "duration": 10, "radius": 7.5},
+    {
+      "kind": "emitter",
+      "anchor": "point",
+      "sprite": "ink",
+      "shape": "sphere",
+      "radius": 8.0,
+      "count": 20,
+      "speed": 0.0,
+      "color": "0A140E",
+      "color_end": "040705",
+      "size": 2.4,
+      "size_end": 3.0,
+      "life": 30,
+      "duration": 10,
+      "render_mode": "blend",
+      "alpha": 0.7,
+      "alpha_end": 0.0
+    },
+    {
+      "kind": "emitter",
+      "anchor": "point",
+      "sprite": "ember",
+      "shape": "sphere",
+      "radius": 7.5,
+      "count": 3,
+      "speed": 0.01,
+      "color": "4DFF9A",
+      "color_end": "1FA35B",
+      "size": 0.16,
+      "size_end": 0.04,
+      "life": 24,
+      "duration": 10
+    }
+  ]
+}

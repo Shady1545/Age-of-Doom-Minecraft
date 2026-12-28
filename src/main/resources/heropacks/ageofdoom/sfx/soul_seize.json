@@ -1,0 +1,28 @@
+{
+  "category": "players",
+  "subtitle": "Soul seizes",
+  "volume": 1.0,
+  "volume_variance": 0.05,
+  "pitch": 1.0,
+  "pitch_variance": 0.05,
+  "range": 32,
+  "loop": false,
+  "layers": [
+    {
+      "files": ["minecraft:particle.soul_escape"],
+      "volume": 1.0,
+      "pitch": 1.0,
+      "delay_ticks": 0,
+      "probability": 1.0,
+      "weight": 1
+    },
+    {
+      "files": ["minecraft:entity.vex.charge"],
+      "volume": 0.4,
+      "pitch": 0.5,
+      "delay_ticks": 0,
+      "probability": 1.0,
+      "weight": 1
+    }
+  ]
+}

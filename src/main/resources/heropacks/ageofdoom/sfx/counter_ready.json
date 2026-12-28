@@ -1,0 +1,20 @@
+{
+  "category": "players",
+  "subtitle": "Palm waits",
+  "volume": 1.0,
+  "volume_variance": 0.05,
+  "pitch": 1.0,
+  "pitch_variance": 0.05,
+  "range": 20,
+  "loop": false,
+  "layers": [
+    {
+      "files": ["minecraft:block.conduit.activate"],
+      "volume": 0.6,
+      "pitch": 1.5,
+      "delay_ticks": 0,
+      "probability": 1.0,
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "category": "players",
+  "subtitle": "Hand rises",
+  "volume": 1.0,
+  "volume_variance": 0.05,
+  "pitch": 1.0,
+  "pitch_variance": 0.05,
+  "range": 16,
+  "loop": false,
+  "layers": [
+    {
+      "files": ["minecraft:item.armor.equip_netherite"],
+      "volume": 0.8,
+      "pitch": 1.2,
+      "delay_ticks": 0,
+      "probability": 1.0,
+      "weight": 1
+    }
+  ]
+}

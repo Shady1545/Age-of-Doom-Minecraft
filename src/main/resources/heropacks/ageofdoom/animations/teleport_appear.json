@@ -1,0 +1,27 @@
+{
+  "length": 14,
+  "loop": false,
+  "mode": "replace",
+  "bones": {
+    "right_arm": [
+      {"t": 0, "rot": [-58, -54, 0], "pos": [0, 0, 0], "ease": "in_out", "bend": 104},
+      {"t": 6, "rot": [8, 0, 34], "pos": [0, 0, 0], "ease": "out", "bend": 20},
+      {"t": 14, "rot": [0, 0, 0], "pos": [0, 0, 0], "ease": "in_out", "bend": 8}
+    ],
+    "left_arm": [
+      {"t": 0, "rot": [-58, 54, 0], "pos": [0, 0, 0], "ease": "in_out", "bend": 104},
+      {"t": 6, "rot": [8, 0, -34], "pos": [0, 0, 0], "ease": "out", "bend": 20},
+      {"t": 14, "rot": [0, 0, 0], "pos": [0, 0, 0], "ease": "in_out", "bend": 8}
+    ],
+    "torso": [
+      {"t": 0, "rot": [24, 0, 0], "pos": [0, 0, 0], "ease": "in_out"},
+      {"t": 6, "rot": [-6, 0, 0], "pos": [0, 0, 0], "ease": "out"},
+      {"t": 14, "rot": [0, 0, 0], "pos": [0, 0, 0], "ease": "in_out"}
+    ],
+    "head": [
+      {"t": 0, "rot": [26, 0, 0], "pos": [0, 0, 0], "ease": "in_out"},
+      {"t": 6, "rot": [-4, 0, 0], "pos": [0, 0, 0], "ease": "out"},
+      {"t": 14, "rot": [0, 0, 0], "pos": [0, 0, 0], "ease": "in_out"}
+    ]
+  }
+}

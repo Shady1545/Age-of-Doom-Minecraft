@@ -1,0 +1,35 @@
+{
+  "layers": [
+    {
+      "kind": "emitter",
+      "anchor": "right_arm",
+      "sprite": "ink",
+      "shape": "ring",
+      "radius": 0.35,
+      "count": 5,
+      "speed": -0.05,
+      "color": "0A140E",
+      "color_end": "040705",
+      "size": 0.34,
+      "size_end": 0.1,
+      "life": 8,
+      "duration": 2,
+      "render_mode": "blend"
+    },
+    {
+      "kind": "emitter",
+      "anchor": "right_arm",
+      "sprite": "wisp",
+      "shape": "ring",
+      "radius": 0.4,
+      "count": 3,
+      "speed": -0.05,
+      "color": "4DFF9A",
+      "color_end": "1FA35B",
+      "size": 0.24,
+      "size_end": 0.05,
+      "life": 8,
+      "duration": 2
+    }
+  ]
+}

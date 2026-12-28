@@ -1,0 +1,66 @@
+{
+  "layers": [
+    {
+      "kind": "emitter",
+      "anchor": "point",
+      "sprite": "ring",
+      "shape": "sphere",
+      "radius": 0.02,
+      "count": 1,
+      "speed": 0,
+      "color": "F2FFF6",
+      "color_end": "4DFF9A",
+      "size": 0.3,
+      "size_end": 2.0,
+      "life": 7,
+      "duration": 1
+    },
+    {
+      "kind": "emitter",
+      "anchor": "point",
+      "sprite": "shock",
+      "shape": "sphere",
+      "radius": 0.02,
+      "count": 1,
+      "speed": 0,
+      "color": "F2FFF6",
+      "color_end": "4DFF9A",
+      "size": 1.2,
+      "size_end": 0.1,
+      "life": 5,
+      "duration": 1
+    },
+    {
+      "kind": "emitter",
+      "anchor": "point",
+      "sprite": "crack",
+      "shape": "sphere",
+      "radius": 0.35,
+      "count": 8,
+      "speed": 0.05,
+      "color": "0A140E",
+      "color_end": "040705",
+      "size": 0.5,
+      "size_end": 0.2,
+      "life": 10,
+      "duration": 1,
+      "render_mode": "blend"
+    },
+    {
+      "kind": "emitter",
+      "anchor": "point",
+      "sprite": "spark",
+      "shape": "cone",
+      "radius": 0.5,
+      "count": 18,
+      "speed": 0.2,
+      "color": "F2FFF6",
+      "color_end": "4DFF9A",
+      "size": 0.18,
+      "size_end": 0.03,
+      "life": 9,
+      "duration": 1
+    },
+    {"kind": "shake", "anchor": "point", "scale": 0.6, "duration": 5}
+  ]
+}

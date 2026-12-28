@@ -1,0 +1,24 @@
+{
+  "id": "doom_leggings",
+  "name": "ageofdoom.item.doom_leggings",
+  "lore": ["ageofdoom.item.doom_set.lore"],
+  "lore_color": "4DFF9A",
+  "kind": "armor",
+  "slot": "legs",
+  "creative_tabs": ["ageofdoom:doom"],
+  "stack_size": 1,
+  "durability": 0,
+  "unbreakable": true,
+  "rarity": "epic",
+  "glint": false,
+  "hero": "ageofdoom:doom_v1",
+  "suit_grant": "full",
+  "armor": {
+    "defense": 7,
+    "toughness": 4,
+    "knockback_resistance": 0.2,
+    "equip_sound": "minecraft:item.armor.equip_netherite",
+    "render_mode": "none"
+  },
+  "icon": {"mode": "texture", "texture": "ageofdoom:textures/item/doom_leggings.png"}
+}

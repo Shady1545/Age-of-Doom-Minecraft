@@ -1,0 +1,66 @@
+{
+  "layers": [
+    {
+      "kind": "emitter",
+      "anchor": "right_arm",
+      "sprite": "core",
+      "shape": "sphere",
+      "radius": 0.02,
+      "count": 1,
+      "speed": 0,
+      "color": "1FA35B",
+      "color_end": "0A140E",
+      "size": 0.62,
+      "size_end": 0.5,
+      "life": 4,
+      "duration": 1,
+      "render_mode": "blend"
+    },
+    {
+      "kind": "emitter",
+      "anchor": "right_arm",
+      "sprite": "plasma",
+      "shape": "sphere",
+      "radius": 0.16,
+      "count": 3,
+      "speed": 0.01,
+      "color": "4DFF9A",
+      "color_end": "1FA35B",
+      "size": 0.34,
+      "size_end": 0.08,
+      "life": 6,
+      "duration": 1
+    },
+    {
+      "kind": "emitter",
+      "anchor": "right_arm",
+      "sprite": "ink",
+      "shape": "sphere",
+      "radius": 0.12,
+      "count": 2,
+      "speed": 0.015,
+      "color": "0A140E",
+      "color_end": "040705",
+      "size": 0.34,
+      "size_end": 0.12,
+      "life": 7,
+      "duration": 1,
+      "render_mode": "blend"
+    },
+    {
+      "kind": "emitter",
+      "anchor": "right_arm",
+      "sprite": "ember",
+      "shape": "sphere",
+      "radius": 0.5,
+      "count": 2,
+      "speed": -0.07,
+      "color": "F2FFF6",
+      "color_end": "4DFF9A",
+      "size": 0.12,
+      "size_end": 0.03,
+      "life": 7,
+      "duration": 1
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "length": 8,
+  "loop": false,
+  "mode": "replace",
+  "bones": {
+    "right_arm": [
+      {"t": 0, "rot": [0, 0, 0], "pos": [0, 0, 0], "ease": "in_out", "bend": 8},
+      {"t": 3, "rot": [16, -6, 20], "pos": [0, 0, 0], "ease": "out", "bend": 70},
+      {"t": 8, "rot": [-100, -6, 2], "pos": [0, 0, 0], "ease": "in_out", "bend": 4}
+    ],
+    "torso": [
+      {"t": 0, "rot": [0, 0, 0], "pos": [0, 0, 0], "ease": "in_out"},
+      {"t": 3, "rot": [0, 12, 0], "pos": [0, 0, 0], "ease": "out"},
+      {"t": 8, "rot": [3, -12, 0], "pos": [0, 0, 0], "ease": "in_out"}
+    ],
+    "left_arm": [
+      {"t": 0, "rot": [0, 0, 0], "pos": [0, 0, 0], "ease": "in_out", "bend": 8},
+      {"t": 8, "rot": [16, 0, -14], "pos": [0, 0, 0], "ease": "out", "bend": 20}
+    ]
+  }
+}

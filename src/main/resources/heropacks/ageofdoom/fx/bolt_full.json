@@ -1,0 +1,34 @@
+{
+  "layers": [
+    {
+      "kind": "emitter",
+      "anchor": "right_arm",
+      "sprite": "ring",
+      "shape": "sphere",
+      "radius": 0.02,
+      "count": 1,
+      "speed": 0,
+      "color": "F2FFF6",
+      "color_end": "4DFF9A",
+      "size": 0.3,
+      "size_end": 1.5,
+      "life": 8,
+      "duration": 1
+    },
+    {
+      "kind": "emitter",
+      "anchor": "right_arm",
+      "sprite": "spark",
+      "shape": "sphere",
+      "radius": 0.1,
+      "count": 12,
+      "speed": 0.14,
+      "color": "F2FFF6",
+      "color_end": "4DFF9A",
+      "size": 0.16,
+      "size_end": 0.03,
+      "life": 10,
+      "duration": 1
+    }
+  ]
+}
