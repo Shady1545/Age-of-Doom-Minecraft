@@ -22,6 +22,7 @@ public final class DoomRenderer {
     private static final Identifier WHITE = Identifier.fromNamespaceAndPath("minecraft","textures/block/white_concrete.png");
     private static ClientLevel world;
     private DoomRenderer() {}
+    static int activeCount() { return active.size(); }
 
     private static void level(ClientLevel next) {
         if (world != next) {
@@ -54,7 +55,7 @@ public final class DoomRenderer {
             Vec3 center = fx.at(age);
             if (fx.kind() == DoomEffect.Kind.SOUL) {
                 var target = world.getEntity(fx.targetId());
-                if (target == null) continue;
+                if (target == null || (camera.isFirstPerson && target == Minecraft.getInstance().player)) continue;
                 center = target.getPosition(partial).add(0, target.getBbHeight() * .55, 0);
             }
             Vec3 delta = center.subtract(camera.pos);
@@ -108,10 +109,52 @@ public final class DoomRenderer {
                     double t = (i + (k<2 ? 0:1)) / (double)segments;
                     double a = phase + TAU*turns*t;
                     double h = height*(.5-t);
-                    double r = radius*(1+.09*sin(3*a));
+                    double r = radius*(1+.065*sin(3*a));
                     double w = k==0 || k==3 ? 0 : width*sin(PI*t);
                     point(cos(a)*(r+w), h+w, sin(a)*(r+w), color);
                 }
+            }
+        }
+
+        private void spark(double x, double y, double z, double radius, int tint) {
+            for (int plane=0; plane<2; plane++) {
+                double dx = plane == 0 ? radius : 0, dz = plane == 1 ? radius : 0;
+                point(x-dx,y,z-dz,tint);
+                point(x,y+2.3*radius,z,0xffe1ffed);
+                point(x+dx,y,z+dz,tint);
+                point(x,y-2.3*radius,z,tint);
+            }
+        }
+
+        // A sweeping train of tapered cloth-like strands follows the spirit's face.
+        private void spirit(double a, double r, double y, double life) {
+            for (int strand=-2; strand<=2; strand++) {
+                for (int i=0; i<segments; i++) {
+                    for (int k=0; k<4; k++) {
+                        double t = (i + (k<2 ? 0:1)) / (double)segments;
+                        double angle = a - t*(2.45+.22*strand) + strand*.08;
+                        double w = (k==0 || k==3 ? 1 : -1) * (.12-.025*abs(strand)) * (1-t);
+                        double offset = .08*sin(t*10+a+strand) + w;
+                        double height = y - t*(.94+.13*strand) + w + .065*strand;
+                        point(cos(angle)*(r+offset), height, sin(angle)*(r+offset),
+                            ((int)(215*(1-t))<<24) | (strand%2==0 ? 0x061815:0x4bffa4));
+                    }
+                }
+            }
+            double x = cos(a)*r, z = sin(a)*r;
+            sphere(x,y,z,.195*life,0xff0a211e);
+            sphere(x,y-.105*life,z,.135*life,0xff01100c);
+            for (int side=-1; side<=1; side+=2) {
+                double dx = cos(a)*(.177*life) - sin(a)*side*.076*life;
+                double dz = sin(a)*(.177*life) + cos(a)*side*.076*life;
+                sphere(x+dx,y+.018,z+dz,.046*life,0xff90ffab);
+                spark(x+dx*1.17,y+.018,z+dz*1.17,.022*life,0xff80ffaa);
+            }
+            for (int i=0;i<segments;i++) {
+                double t = (i*.61803399+a*.11)%1;
+                double b = a-t*3.2;
+                spark(cos(b)*(r+.16*sin(i)), y-.95*t+.19*cos(i*7), sin(b)*(r+.16*sin(i)),
+                    .012*life*(1-t),0xff3cff91);
             }
         }
 
@@ -122,7 +165,13 @@ public final class DoomRenderer {
                 case BOLT -> {
                     double r = .86+.04*sin(2*phase);
                     sphere(0,0,0,r,0xff02070a);
-                    sphere(0,0,0,r*1.11,0x5720ff77);
+                    sphere(0,0,0,r*1.11,0x3020ff77);
+                    for (int i=0;i<segments;i++) {
+                        double b = phase+i*2.4;
+                        double h = sin(phase*.75+i*4.73);
+                        double radius = (1.08+.24*cos(i*4+phase))*sqrt(1-h*h);
+                        spark(cos(b)*radius,h,sin(b)*radius,.035,0xff44ffa2);
+                    }
                     for (int i=0; i<3; i++)
                         spiral(phase+i*TAU/3, .85, r*.99, 1.3, .105, 0xed75ffac);
                     Vec3 tail = f.velocity().normalize().scale(-1);
@@ -134,20 +183,25 @@ public final class DoomRenderer {
                 case PORTAL -> {
                     double r = sin(life*PI/2);
                     band(0,.016,0xff010209,r,.02,0xff031d15);
-                    band(.82*r,.022,0x0018ff8a,r,.025,0xff95ffbf);
+                    band(.72*r,.022,0x0018ff8a,r,.025,0xff95ffbf);
+                    band(.95*r,.028,0xff23ff7e,r,.031,0xfff1fff9);
+                    for (int i=1; i<=5; i++) {
+                        double orbit = .18+.13*i+.045*sin(phase+i);
+                        band(orbit*r,.026,0x00000000,(orbit+.025)*r,.027,0xb115bb78);
+                    }
+                    for (int i=0;i<segments*2;i++) {
+                        double b = TAU*i/(segments*2)+phase*.08;
+                        double h = (age*.047+i*.618)%1;
+                        double d = (1.03+.07*sin(5*b)) * r;
+                        spark(cos(b)*d,.04+h*h*.52,sin(b)*d,.014*r*(1-h),0xff66ff93);
+                    }
                     band(r,.025,0xff56ff90,1.24*r,.04,0x0000ef50);
                     for (int i=0; i<3; i++)
-                        spiral(phase+i*TAU/3, .42, r*.96, .08, .09*r, 0xe5caffda);
+                        spiral(phase+i*TAU/3, .42, r*.96, .08, .032*r, 0xe5caffda);
                 }
                 case SOUL -> {
                     double a = phase*.65, r = .72*life;
-                    double x = cos(a)*r, z = sin(a)*r, y = .48*sin(phase)+.24;
-                    sphere(x,y,z,.18*life,0xf009251e);
-                    sphere(x,y,z,.22*life,0x782bffa2);
-                    for (int side : new int[]{-1,1})
-                        sphere(x+.15*cos(a+side*.5),y+.02,z+.15*sin(a+side*.5),.038*life,0xffcaffdc);
-                    spiral(a,1.5,r,1.8*life,.14*life,0xb72df08b);
-                    spiral(a+PI,-1.3,r,.98*life,.11*life,0xe6061611);
+                    spirit(a, r, .48*sin(phase)+.24, life);
                 }
                 case STOP -> {}
             }
