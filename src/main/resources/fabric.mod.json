@@ -4,6 +4,7 @@
   "version": "${version}",
   "name": "Age of Doom",
   "environment": "*",
+  "mixins": [{"config": "ageofdoom.model.mixins.json", "environment": "client"}],
   "entrypoints": {
     "main": ["io.github.shady1545.ageofdoom.AgeOfDoom"],
     "client": ["io.github.shady1545.ageofdoom.client.AgeOfDoomClient"]
