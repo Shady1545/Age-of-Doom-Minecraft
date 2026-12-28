@@ -37,3 +37,28 @@ processResources {
     inputs.properties(metadata)
     filesMatching('fabric.mod.json') { expand(metadata) }
 }
+
+sourceSets {
+    verification {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+def doomPack = file('src/main/resources/heropacks/ageofdoom')
+def registerDoomCheck = { String name, String mode ->
+    tasks.register(name, JavaExec) {
+        group = 'verification'
+        dependsOn verificationClasses
+        classpath = sourceSets.verification.runtimeClasspath
+        mainClass = 'io.github.shady1545.ageofdoom.DoomChecks'
+        args mode, doomPack.absolutePath, file('src/client/resources/assets/ageofdoom').absolutePath
+        workingDir layout.buildDirectory.get().asFile
+    }
+}
+def verifyDoom = registerDoomCheck('verifyDoom', 'test')
+def validateDoomPack = registerDoomCheck('validateDoomPack', 'pack')
+check {
+    dependsOn verifyDoom
+    if (doomPack.exists()) dependsOn validateDoomPack
+    else doLast { logger.lifecycle('Doom gameplay pack absent. Run validateDoomPack after integrating the pack.') }
+}
