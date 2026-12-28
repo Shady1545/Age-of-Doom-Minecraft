@@ -10,6 +10,8 @@ public final class AgeOfDoom implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        io.github.shady1545.ageofdoom.lifecycle.DoomLifecycle.init();
+        io.github.shady1545.ageofdoom.visuals.DoomVisuals.init();
         LOGGER.info("Age of Doom initialized");
     }
 }

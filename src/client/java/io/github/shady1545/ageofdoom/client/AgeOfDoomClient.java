@@ -6,6 +6,7 @@ import net.fabricmc.api.ClientModInitializer;
 public final class AgeOfDoomClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        io.github.shady1545.ageofdoom.client.render.DoomRenderer.init();
         AgeOfDoom.LOGGER.info("Age of Doom client initialized");
     }
 }
