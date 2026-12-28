@@ -41,7 +41,7 @@ B listeyi değiştirir. Z ve sol Alt hangi liste açık olursa olsun çalışır
 5. **Mystic Blast:** 8 tik toplanır, 8 blok içindeki her yöne vurur. Merkezde güçlü, kenarda zayıf. Duvarın arkasına geçmez.
 6. **Dimensional Exile:** 24 tik sonra hedefi 40–60 blok uzakta güvenli bir zemine gönderir. Aynı hedef 20 saniye yeniden gönderilemez. Bosslarda ve güvenli yer yoksa bedava reddedilir.
 7. **Energy Counter:** 2 saniyelik pencerede gelen enerji hasarını emer, saldırana aynı miktarda geri yollar. Bir kullanımda en çok 120. Geri dönen hasar yeniden geri çevrilemez.
-8. **Dark Shroud:** 9 blokluk sis, 8 saniye. İçindeki düşman oyuncular kör olur, yaratıklar hedefini kaybeder. Doom etkilenmez. Sis yerinde kalır.
+8. **Dark Shroud:** 9 blokluk sis, 8 saniye. İçindeki düşman oyuncular kör olur, bosslar dışındaki yaratıklar hedefini kaybeder. Doom etkilenmez. Sis yerinde kalır.
 9. **Absolute Guard:** Yarım saniyelik pencerede önden gelen ilk saldırıyı tamamen durdurur. Arkadan gelen saldırıyı durdurmaz.
 10. **Souls of the Damned:** 12 blok içindeki en çok 6 düşmana ruh yollar. Ruh hedefi 3 saniye tutar ve düzenli hasar verir. Çiftlik hayvanlarını, köylüleri ve yarasaları hedef almaz.
 
@@ -63,7 +63,7 @@ Bir saldırıyı yalnız bir savunma karşılar ve bedeli bir kez öder: **Absol
 | Dimensional Exile | 60 | 30 sn | menzil 20 |
 | Energy Counter | 25 | 12 sn | pencere 2 sn, sınır 120 |
 | Dark Shroud | 45 | 20 sn | yarıçap 9, 8 sn |
-| Absolute Guard | 10 | tutarsa 1,5 sn, boşa giderse 5 sn | pencere 0,5 sn, önde 75° |
+| Absolute Guard | 10 | tutarsa 1,5 sn, boşa giderse 5 sn | pencere 0,5 sn, bakış yönünün sağında ve solunda 75° |
 | Souls of the Damned | 90 | 45 sn | 6 hedef, her 0,5 saniyede 5 hasar |
 
 Can +80 (toplam 100). Enerji 250, saniyede 15 dolar. Bariyer 200, saniyede 8 dolar. Hasarlar zırhtan önceki değerlerdir. Core vücut bölgesine göre ayrıca çarpan uygular.
