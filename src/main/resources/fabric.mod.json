@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "ageofdoom",
+  "version": "${version}",
+  "name": "Age of Doom",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.shady1545.ageofdoom.AgeOfDoom"],
+    "client": ["io.github.shady1545.ageofdoom.client.AgeOfDoomClient"]
+  },
+  "depends": {
+    "minecraft": "${minecraft}",
+    "java": ">=25",
+    "fabricloader": ">=${loader}",
+    "fabric-api": "*",
+    "mvhc": "${core}"
+  }
+}
