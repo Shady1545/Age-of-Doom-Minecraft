@@ -107,31 +107,14 @@ Aynı klipler birinci şahısta HD kolda da görünür. Bunu `client/gameplay/Do
 
 ## 7. Testler
 
-Kaynak `src/gametest` altındadır. **Gradle'a bağlı değildir**, çünkü Gradle dosyaları Codex'in alanıdır. Bağlamak için `build.gradle` sonuna:
-
-```groovy
-fabricApi.configureTests {
-    createSourceSet = true
-    modId = 'ageofdoom-test'
-    enableGameTests = true
-    enableClientGameTests = true
-}
-```
-
-Ardından sunucu testleri:
+Testler `src/gametest` altında. Gradle görevlerini `-PgameplayTests` ile etkinleştirin. Yalnızca derlemek için `./gradlew -PgameplayTests gametestClasses` kullanın. Aşağıdaki görevler oyun süreçlerini başlatır.
 
 ```bash
-./gradlew runGameTest
+./gradlew -PgameplayTests runGameTest
+./gradlew -PgameplayTests runClientGameTest
 ```
 
-Gerçek istemci ve ekran görüntüleri:
-
-```bash
-./gradlew runClientGameTest
-```
-
-### Çalıştırılanlar
-
+### Claude’un raporladığı sonuçlar
 - **38 sunucu testi, hepsi geçti.** On yeteneğin işlevi, duvarlar, dostlar, bosslar, savunma sırası, gerçek oklar, Doom'a karşı Doom, takım çıkarma, ölüm, ayrılma ve iptal.
 - **Gerçek istemci testi geçti.** Tek oyunculu dünyada on yeteneğin tamamı gerçek tuşlarla kullanıldı, 33 ekran görüntüsü alındı. Şarj sırasında liste değiştirmenin ve envanter açmanın küreyi fırlatmadığı, ışınlanmadan sonra istemci ile sunucunun aynı yerde olduğu denetlendi.
 - **`./gradlew build` geçti**, `verifyDoom` ve `validateDoomPack` gerçek paketle birlikte.

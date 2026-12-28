@@ -94,3 +94,13 @@ if (providers.gradleProperty('visualTest').isPresent()) {
         systemProperty 'fabric.client.gametest.testModResourcesPath', file('src/visualTest').absolutePath
     }
 }
+
+// Keep the game launch tasks opt-in. Normal builds only run offline verification.
+if (providers.gradleProperty('gameplayTests').isPresent()) {
+    fabricApi.configureTests {
+        createSourceSet = true
+        modId = 'ageofdoom-test'
+        enableGameTests = true
+        enableClientGameTests = true
+    }
+}

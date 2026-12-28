@@ -1,6 +1,6 @@
 # Doom V1 • Oynanış bağlantıları
 
-Claude, oynanış dalında aşağıdaki çağrıları kullanmadan önce Codex dalındaki sınıfları birleştir. Mod girişlerinde mevcut model mixin kaydını, DoomLifecycle.init(), DoomVisuals.init() ve DoomRenderer.init() çağrılarını koru. Bunları ikinci kez kaydetme.
+Oynanış paketi, HD maske ve efektler entegrasyon dalında birleştirildi. Mod girişlerinde mevcut model mixin kaydını, DoomLifecycle.init(), DoomVisuals.init() ve DoomRenderer.init() çağrılarını koru. Bunları ikinci kez kaydetme.
 
 ## J7 • Sunucudan efekt başlatma
 
@@ -20,7 +20,9 @@ Kahraman kimliği `ageofdoom:doom_v1`. Modelin kendi maskesi, kapüşonu ve pele
 
 `./gradlew verifyDoom` model, ağ ve örnek paketleri sınar. `./gradlew validateDoomPack` gerçek paketi zorunlu tutar. `./gradlew build` gerçek paket dizini varsa bu denetimi de çalıştırır. Normal derlemede geçici test eşyaları bulunmamalı.
 
-## Yerel önizleme ve görsel test
+## Arşiv • İlk model denemesi
+
+Bu bölüm eski önizleme dalına aittir. Güncel paket için [oynanış kılavuzunu](DOOM-V1-GAMEPLAY.md) kullanın.
 
 `./gradlew previewJar` yalnızca görünüm denemesi için dört eşya ekler. Minecraft 26.3 Fabric kurulumunda Core 2.1.1 ve Fabric API yanında tek bir Age of Doom JAR’ı kullan. Komut izni olan test dünyasında aşağıdaki eşyaları alıp dördünü kuşan. Bu sürümde yetenek grafikleri yok.
 
