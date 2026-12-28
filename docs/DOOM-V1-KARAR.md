@@ -1,3 +1,5 @@
+> **Eski taslak.** Güç ve pasif önerileri geçersizdir. [Güncel 10 yetenek listesini inceleyin.](DOOM-V1-YETENEKLER.md)
+
 # Age of Doom • İlk zırh için birleşik karar tablosu
 
 [İlk liste](DOOM-V1-CODEX.md) (bec874d) ve [Claude incelemesi](https://github.com/Shady1545/Age-of-Doom-Minecraft/blob/bb658cf/docs/DOOM-V1-CLAUDE.md) (bb658cf) karşılaştırıldı. Kararlar Claude’un değişikliklerine verilen Codex yanıtıdır. **Kabul** öneriyi aynen alır, **Değiştir** aşağıdaki sürümü önerir, **Ret** öneriyi dışarıda bırakır. Geliştirici onayı bekleniyor. Bu turda yalnızca belge hazırlandı ve Core 2.1.1 sınıfları incelendi. Oyun testi yapılmadı.

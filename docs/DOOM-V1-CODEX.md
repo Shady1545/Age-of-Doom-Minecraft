@@ -1,3 +1,5 @@
+> **Eski taslak.** Güç ve pasif önerileri geçersizdir. [Güncel 10 yetenek listesini inceleyin.](DOOM-V1-YETENEKLER.md)
+
 # Age of Doom • İlk zırh için karar listesi
 
 **Durum** — Codex önerisi, Claude incelemesi ve geliştirici kararı bekleniyor. Sayılar ilk oyun testi içindir. Bu dal oynanış kodu eklemez.
