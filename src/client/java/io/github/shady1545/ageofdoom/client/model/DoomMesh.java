@@ -11,13 +11,35 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 
 public final class DoomMesh {
-    private record Batch(int bone, Identifier texture, float[] data) {
+    private record Batch(int bone, boolean steel, Identifier texture, float[] data) {
+        // Camera-relative view in the part's local frame. The highlight moves with
+        // the head, while the regular entity shader still handles world light.
+        private static org.joml.Vector3f viewDirection(PoseStack.Pose pose) {
+            var view = pose.pose().getTranslation(new org.joml.Vector3f()).negate();
+            pose.normal().transformTranspose(view);
+            return view.lengthSquared() > 1e-6f ? view.normalize() : view.set(0, 0, -1);
+        }
+
+        private static int shade(int color, float nx, float ny, float nz, org.joml.Vector3f view) {
+            float facing = Math.clamp(nx * view.x + ny * view.y + nz * view.z, 0f, 1f);
+            float edge = 1 - facing;
+            float reflection = 2 * facing * (ny + .22f * nx) - (view.y + .22f * view.x);
+            float stripe = reflection + .28f;
+            float gloss = 1f / (1f + 27f * stripe * stripe);
+            float level = Math.clamp(.69f - .14f * ny + .31f * gloss + .21f * edge * edge, .38f, 1f);
+            int r = (int) (((color >>> 16) & 255) * level);
+            int g = (int) (((color >>> 8) & 255) * level);
+            int b = (int) ((color & 255) * level);
+            return (color & 0xff000000) | (r << 16) | (g << 8) | b;
+        }
         void render(PoseStack.Pose pose, VertexConsumer out, int light, int overlay, int color) {
+            var view = steel ? viewDirection(pose) : null;
             // Entity render types expect quads. Repeat the last corner of each triangle.
             for (int i = 0; i < data.length; i += 24) {
                 for (int k = 0; k < 4; k++) {
                     int v = i + 8 * Math.min(k, 2);
-                    out.addVertex(pose, data[v], data[v+1], data[v+2]).setColor(color)
+                    int tint = steel ? shade(color, data[v+5], data[v+6], data[v+7], view) : color;
+                    out.addVertex(pose, data[v], data[v+1], data[v+2]).setColor(tint)
                         .setUv(data[v+3], data[v+4]).setOverlay(overlay).setLight(light)
                         .setNormal(pose, data[v+5], data[v+6], data[v+7]);
                 }
@@ -42,7 +64,7 @@ public final class DoomMesh {
                         throw new IOException("Invalid mesh group");
                     float[] data = new float[size * 8];
                     for (int n = 0; n < data.length; n++) data[n] = in.readFloat();
-                    batches[i] = new Batch(bone, Identifier.fromNamespaceAndPath("ageofdoom",
+                    batches[i] = new Batch(bone, tex == 1, Identifier.fromNamespaceAndPath("ageofdoom",
                         "textures/entity/doom_" + tex + ".png"), data);
                 }
                 if (in.read() != -1) throw new IOException("Trailing mesh data");
