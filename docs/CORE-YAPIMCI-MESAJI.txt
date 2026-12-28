@@ -1,0 +1,15 @@
+Merhaba, Minecraft 26.3 Fabric üzerinde Multiverse Heroes Core 2.1.1 ile Age of Doom’u geliştirdik. Dört parçalı zırh, 10 yetenek, 23 animasyon ve 34 görsel efekt hazırladık. Paketlerin otomatik yüklenmesi, HUD ve paket denetleyicisi çok işimize yaradı. Emeğine sağlık!
+
+Bir sonraki sürüm için özellikle beş konuda desteğini rica ediyoruz.
+
+1. Savunma önceliği — Tek elle savuşturma, enerji yansıtma ve bariyer aynı darbeye tepki verebiliyor. Genel gardın da kaynak tüketmesini önlemek için Core’a iki mixin yazdık. Savunmalar devreye girmeden önce hasarı, saldırganı ve yönü veren, öncelik belirleyebildiğimiz bir API eklenebilir mi?
+
+2. Yetenek iptali — Şarj sırasında envanter açmak veya güç listesini değiştirmek normal tuş bırakma gibi algılanabiliyor. Kürenin istemeden fırlamaması için ayrı ağ mesajı yazdık. Yetenekleri kimlikle tetiklemek ve on_stop içinde iptal nedenini okumak çok faydalı olur.
+
+3. Zırh değişiminde can — Tam canlı oyuncu zırhı giyince 20/100 canla kalıyor. İsteğe bağlı oran koruma eklenebilir mi? Örneğin 10/20 canla giyen oyuncu 50/100 olmalı ve zırhı çıkarınca 10/20’ye dönmeli.
+
+4. Tam emilen hasar — Kod incelemesinde, kalkanın sıfırladığı darbelerin yine de geri savrulma veya acı sesi üretebileceğini gördük. Bunu oyunda ayrıca doğrulamadık. Tam emilen darbenin bu tepkileri de iptal etmesi mümkün mü?
+
+5. Birinci şahıs animasyonları — Kendi kolumuz yetenek sırasında dinlenme pozunda kalıyordu. ClassicHands.ACTION bağlantısını kendimiz kurunca düzeldi. Paket animasyonları bunu otomatik etkinleştirebilir mi?
+
+Tek bir değişiklik seçmemiz gerekirse savunma API’sini önceliklendirirdik. Ayrıntılı örnekleri ve diğer önerileri ekli raporda topladık. Bunlardan biri için mevcut sürümde desteklediğin bir yöntem varsa kısa bir örnek paylaşman da yeterli olur. Teşekkürler!
