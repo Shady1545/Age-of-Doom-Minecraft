@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "ageofdoom-test",
+  "version": "1.0.0",
+  "name": "Age of Doom gameplay tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "io.github.shady1545.ageofdoom.gameplay.test.SuitTests",
+      "io.github.shady1545.ageofdoom.gameplay.test.AttackTests",
+      "io.github.shady1545.ageofdoom.gameplay.test.DefenseTests",
+      "io.github.shady1545.ageofdoom.gameplay.test.ControlTests"
+    ]
+  },
+  "depends": {
+    "ageofdoom": "*"
+  }
+}
