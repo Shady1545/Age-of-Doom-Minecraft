@@ -50,6 +50,7 @@ public final class DoomClientTest implements FabricClientGameTest {
             world.getConnection().waitForChunksDownload();
             this.server = world.getServer();
             this.doom = this.server.computeOnServer(s -> world.getConnection().getServerPlayer());
+            this.c.waitTicks(70); // like a player who has settled in, see SuitHealth
             this.server.runOnServer(s -> {
                 this.doom.setGameMode(GameType.SURVIVAL);
                 this.doom.setItemSlot(EquipmentSlot.HEAD, PackItems.buildStack(DoomIds.PACK, "doom_mask", 1));
@@ -59,10 +60,11 @@ public final class DoomClientTest implements FabricClientGameTest {
             });
             this.c.waitTicks(18);
             this.shot("00_suit_up", CameraType.THIRD_PERSON_FRONT);
-            this.c.waitTicks(260); // Core's HUD guide
+            this.c.waitTicks(190); // Core's HUD guide
             this.shot("01_front", CameraType.THIRD_PERSON_FRONT);
             this.shot("02_first_person", CameraType.FIRST_PERSON);
             this.check(CoreBridge.isDoom(this.doom), "not Doom");
+            this.check(this.doom.getHealth() > 99.0f, "a healthy player must be a healthy Doom, health " + this.doom.getHealth());
             this.bolt();
             this.heldKeys();
             this.teleport();
@@ -186,6 +188,7 @@ public final class DoomClientTest implements FabricClientGameTest {
         this.c.waitTicks(8);
         this.check(this.server.computeOnServer(s -> DoomGameplay.ENERGY_COUNTER.open(this.doom)), "Z must open the counter");
         this.shot("60_counter_wait", CameraType.THIRD_PERSON_FRONT);
+        this.shot("60_counter_wait_first_person", CameraType.FIRST_PERSON);
         this.camera(CameraType.THIRD_PERSON_BACK);
         this.server.runOnServer(s -> DamageFlow.hurt(this.doom, this.doom.damageSources().mobAttack(golem), 25.0f, "energy"));
         this.c.waitTicks(3);
@@ -202,6 +205,7 @@ public final class DoomClientTest implements FabricClientGameTest {
         this.server.runOnServer(s -> DamageFlow.hurt(this.doom, this.doom.damageSources().mobAttack(golem), 80.0f, "physical"));
         this.c.waitTicks(3);
         this.shot("70_guard_stop", CameraType.THIRD_PERSON_FRONT);
+        this.shot("71_guard_stop_first_person", CameraType.FIRST_PERSON);
         this.check(this.doom.getHealth() > 99.0f, "guard must stop it, health " + this.doom.getHealth());
     }
 
@@ -212,9 +216,11 @@ public final class DoomClientTest implements FabricClientGameTest {
         Mob husk = this.mob(EntityTypes.HUSK, 7);
         this.camera(CameraType.THIRD_PERSON_BACK);
         this.c.getInput().pressKey(power(0));
+        this.c.waitTicks(5);
+        this.shot("78_exile_doom", CameraType.THIRD_PERSON_FRONT);
+        this.shot("79_exile_first_person", CameraType.FIRST_PERSON);
+        this.camera(CameraType.THIRD_PERSON_FRONT);
         this.c.waitTicks(9);
-        this.shot("79_exile_doom", CameraType.THIRD_PERSON_FRONT);
-        this.c.waitTicks(7);
         this.shot("80_exile", CameraType.FIRST_PERSON);
         this.c.waitTicks(16);
         this.check(husk.distanceTo(this.doom) > 35.0f, "husk is only " + husk.distanceTo(this.doom) + " away");
@@ -235,10 +241,10 @@ public final class DoomClientTest implements FabricClientGameTest {
         }
         this.camera(CameraType.THIRD_PERSON_BACK);
         this.c.getInput().pressKey(power(4));
-        this.c.waitTicks(12);
+        this.c.waitTicks(10);
         this.shot("a0_souls_call", CameraType.THIRD_PERSON_FRONT);
         this.camera(CameraType.THIRD_PERSON_BACK);
-        this.c.waitTicks(8);
+        this.c.waitTicks(10);
         this.shot("a1_souls_flight", CameraType.FIRST_PERSON);
         this.c.waitTicks(20);
         this.shot("a2_souls_bound", CameraType.FIRST_PERSON);

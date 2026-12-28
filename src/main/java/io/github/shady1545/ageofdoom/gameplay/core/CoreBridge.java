@@ -37,6 +37,8 @@ public final class CoreBridge {
     private static final Set<String> ENERGY = Set.of("energy", "electric", "magic");
     private static final int NO_COLOR = -1;
 
+    private static final float FOLLOW_LEAD = 3.0f;
+
     private CoreBridge() {
     }
 
@@ -153,6 +155,15 @@ public final class CoreBridge {
     public static void animate(ServerPlayer p, String ability, String clip, boolean loop) {
         HeroRuntime.cue(p, "anim", DoomIds.PACK + ":" + clip, loop ? 1.0f : 0.0f);
         ClipPlayback.start(p, DoomIds.PACK, clip, ability, 1.0);
+    }
+
+    /**
+     * Goes on from the clip that is playing. Core blends every new clip up from the rest pose, which would drop the arm
+     * for a moment, so the clip starts a few ticks in. The pack's follow-up clips hold their first pose that long.
+     */
+    public static void follow(ServerPlayer p, String ability, String clip, boolean loop) {
+        ClipPlayback.start(p, DoomIds.PACK, clip, ability, 1.0);
+        HeroRuntime.cue(p, "anim_at", DoomIds.PACK + ":" + clip, loop ? -FOLLOW_LEAD - 1.0f : FOLLOW_LEAD);
     }
 
     public static void stopAnimation(ServerPlayer p, String ability, String clip) {

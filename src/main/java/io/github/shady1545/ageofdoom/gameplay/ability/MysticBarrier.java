@@ -59,7 +59,7 @@ public final class MysticBarrier implements Ability, Defense {
         for (Map.Entry<UUID, Long> e : this.open.entrySet()) {
             ServerPlayer doom = server.getPlayerList().getPlayer(e.getKey());
             if (doom != null && doom.level().getGameTime() == e.getValue() + RAISE) {
-                CoreBridge.animate(doom, this.id(), "barrier_hold", true);
+                CoreBridge.follow(doom, this.id(), "barrier_hold", true);
             }
         }
     }
@@ -94,7 +94,7 @@ public final class MysticBarrier implements Ability, Defense {
     private void shatter(ServerPlayer doom) {
         this.open.remove(doom.getUUID());
         CoreBridge.cooldown(doom, this.id(), BARRIER_BREAK_COOLDOWN);
-        CoreBridge.animate(doom, this.id(), "barrier_break", false);
+        CoreBridge.follow(doom, this.id(), "barrier_break", false);
         CoreBridge.fx(doom, "barrier_break", Targeting.center(doom), null, 1.0f);
         CoreBridge.sfx(doom.level(), "barrier_break", doom.position(), 1.2f, 1.0f);
         CoreBridge.stopMove(doom, this.id(), "broken");

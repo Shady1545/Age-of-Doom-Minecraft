@@ -79,7 +79,7 @@ public final class DoomsGrasp implements Ability {
             return;
         }
         Vec3 way = doom.getLookAngle();
-        CoreBridge.animate(doom, this.id(), "grasp_throw", false);
+        CoreBridge.follow(doom, this.id(), "grasp_throw", false);
         CoreBridge.fx(doom, "grasp_throw", Targeting.center(g.target), null, 1.0f);
         CoreBridge.sfx(g.level, "grasp_throw", g.target.position(), 1.0f, 1.0f);
         DoomDamage.plain(doom, g.target, GRASP_THROW_DAMAGE, "magic");
@@ -120,7 +120,7 @@ public final class DoomsGrasp implements Ability {
             CoreBridge.stun(target, 0.75, doom);
         }
         if (now == g.until - GRASP_MAX_HOLD + 7) {
-            CoreBridge.animate(doom, this.id(), "grasp_hold", true);
+            CoreBridge.follow(doom, this.id(), "grasp_hold", true);
         }
         Vec3 want = this.holdPoint(doom, target);
         Vec3 delta = want.subtract(target.position()).scale(0.3);

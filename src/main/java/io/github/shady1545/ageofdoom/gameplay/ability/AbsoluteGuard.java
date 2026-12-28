@@ -57,7 +57,7 @@ public final class AbsoluteGuard implements Ability, Defense {
         this.windows.remove(doom.getUUID());
         CoreBridge.cooldown(doom, this.id(), GUARD_SUCCESS_COOLDOWN);
         Vec3 palm = CoreBridge.mainHand(doom);
-        CoreBridge.animate(doom, this.id(), "guard_stop", false);
+        CoreBridge.follow(doom, this.id(), "guard_stop", false);
         CoreBridge.fx(doom, "guard_stop", palm, null, 1.0f);
         CoreBridge.sfx(doom.level(), "guard_stop", palm, 1.2f, 1.0f);
         CoreBridge.hitstop(doom, 5, 0.6f);
@@ -70,7 +70,7 @@ public final class AbsoluteGuard implements Ability, Defense {
             ServerPlayer doom = server.getPlayerList().getPlayer(e.getKey());
             if (doom != null && doom.level().getGameTime() > e.getValue()) {
                 this.windows.remove(e.getKey());
-                CoreBridge.animate(doom, this.id(), "guard_miss", false);
+                CoreBridge.follow(doom, this.id(), "guard_miss", false);
             }
         }
     }

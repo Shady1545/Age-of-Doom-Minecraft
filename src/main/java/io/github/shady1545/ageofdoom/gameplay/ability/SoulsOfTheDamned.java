@@ -101,7 +101,7 @@ public final class SoulsOfTheDamned implements Ability {
             DoomMoments.send(l -> l.soulStarted(s.id, doom, target, from, travel));
         }
         if (count > 0) {
-            CoreBridge.animate(doom, this.id(), "souls_command", true);
+            CoreBridge.follow(doom, this.id(), "souls_command", true);
         }
     }
 
@@ -160,7 +160,7 @@ public final class SoulsOfTheDamned implements Ability {
         if (this.souls.stream().noneMatch(o -> o.owner == s.owner) && !s.owner.hasDisconnected()) {
             CoreBridge.stopAnimation(s.owner, this.id(), "souls_command");
             if (reason == null) {
-                CoreBridge.animate(s.owner, this.id(), "souls_close", false);
+                CoreBridge.follow(s.owner, this.id(), "souls_close", false);
             }
         }
     }

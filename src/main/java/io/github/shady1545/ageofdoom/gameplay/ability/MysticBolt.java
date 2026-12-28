@@ -74,7 +74,7 @@ public final class MysticBolt implements Ability {
         }
         ServerLevel level = doom.level();
         float charge = c.amount(level.getGameTime());
-        CoreBridge.animate(doom, this.id(), "bolt_throw", false);
+        CoreBridge.follow(doom, this.id(), "bolt_throw", false);
         CoreBridge.cooldown(doom, this.id(), BOLT_COOLDOWN);
         DoomMoments.send(l -> l.boltChargeEnded(c.id(), doom, charge, null));
 
@@ -112,10 +112,10 @@ public final class MysticBolt implements Ability {
             long age = doom.level().getGameTime() - e.getValue().startTick();
             float amount = e.getValue().amount(doom.level().getGameTime());
             if (age % 2 == 0) {
-                CoreBridge.fx(doom, "bolt_hand", CoreBridge.mainHand(doom), null, 0.4f + 0.9f * amount);
+                CoreBridge.fx(doom, "bolt_hand", palm(doom), null, 0.35f + 0.45f * amount);
             }
             if (age == BOLT_FULL_CHARGE) {
-                CoreBridge.fx(doom, "bolt_full", CoreBridge.mainHand(doom), null, 1.0f);
+                CoreBridge.fx(doom, "bolt_full", palm(doom), null, 1.0f);
                 CoreBridge.sfx(doom.level(), "bolt_full", doom.position(), 0.8f, 1.0f);
             }
         }
@@ -124,6 +124,11 @@ public final class MysticBolt implements Ability {
                 this.advance(b);
             }
         }
+    }
+
+    /** Just in front of the open hand, so that the orb neither hides in the arm nor fills the view. */
+    private static Vec3 palm(ServerPlayer doom) {
+        return CoreBridge.mainHand(doom).add(doom.getLookAngle().scale(0.3));
     }
 
     private void advance(Bolt b) {

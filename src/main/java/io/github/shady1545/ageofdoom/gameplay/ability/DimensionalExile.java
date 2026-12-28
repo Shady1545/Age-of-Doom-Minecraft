@@ -136,7 +136,7 @@ public final class DimensionalExile implements Ability {
                 CoreBridge.fx(doom, "exile_pull", p.entry(), null, Math.max(1.0f, target.getBbWidth()));
             }
             if (left == EXILE_WINDUP / 2) {
-                CoreBridge.animate(doom, this.id(), "exile_press", false);
+                CoreBridge.follow(doom, this.id(), "exile_press", false);
             }
             return;
         }

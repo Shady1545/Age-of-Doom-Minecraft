@@ -83,7 +83,7 @@ public final class EnergyCounter implements Ability, Defense {
         Stance stance = this.stances.get(doom.getUUID());
         Vec3 palm = CoreBridge.mainHand(doom);
         Vec3 origin = hit.origin();
-        CoreBridge.animate(doom, this.id(), "counter_absorb", false);
+        CoreBridge.follow(doom, this.id(), "counter_absorb", false);
         CoreBridge.fx(doom, "counter_absorb", palm, origin, 1.0f);
         CoreBridge.sfx(doom.level(), "counter_absorb", palm, 1.0f, 1.0f);
         if (hit.source().getEntity() instanceof LivingEntity attacker && attacker != doom && !DoomDamage.isReflecting()) {
@@ -144,7 +144,7 @@ public final class EnergyCounter implements Ability, Defense {
         Vec3 goal = Targeting.center(r.attacker);
         if (r.landsAt < 0L) {
             r.landsAt = now + Math.max(1L, Math.round(palm.distanceTo(goal) / COUNTER_RETURN_SPEED));
-            CoreBridge.animate(r.doom, this.id(), "counter_return", false);
+            CoreBridge.follow(r.doom, this.id(), "counter_return", false);
             CoreBridge.fx(r.doom, "counter_beam", palm, goal, 1.0f);
             CoreBridge.sfx(r.level, "counter_return", palm, 1.0f, 1.0f);
         }
