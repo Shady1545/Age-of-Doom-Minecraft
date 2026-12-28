@@ -202,6 +202,22 @@ public final class AttackTests {
     }
 
     @GameTest(padding = 24, maxTicks = 100)
+    public void stunStopsATeleport(GameTestHelper helper) {
+        Stage s = new Stage(helper);
+        ServerPlayer doom = s.doom(0, 1, 0);
+        Vec3 start = doom.position();
+        s.after(Stage.READY, () -> {
+            Stage.look(doom, s.at(9.5, 1, 9.5));
+            Stage.press(doom, DoomIds.DARK_TELEPORTATION);
+        });
+        s.after(Stage.READY + 4, () -> Statuses.force(doom, Status.STUN, 1.0, 1, null));
+        s.after(Stage.READY + 16, () -> {
+            s.near(0, doom.position().distanceTo(start), 0.6, "distance moved");
+            s.done();
+        });
+    }
+
+    @GameTest(padding = 24, maxTicks = 100)
     public void teleportStaysOnThisSideOfAWall(GameTestHelper helper) {
         Stage s = new Stage(helper);
         ServerPlayer doom = s.doom(4, 1, 0);

@@ -10,7 +10,8 @@
       "io.github.shady1545.ageofdoom.gameplay.test.AttackTests",
       "io.github.shady1545.ageofdoom.gameplay.test.DefenseTests",
       "io.github.shady1545.ageofdoom.gameplay.test.ControlTests"
-    ]
+    ],
+    "fabric-client-gametest": ["io.github.shady1545.ageofdoom.client.test.DoomClientTest"]
   },
   "depends": {
     "ageofdoom": "*"

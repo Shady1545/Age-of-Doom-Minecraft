@@ -29,7 +29,7 @@ public final class AbsoluteGuard implements Ability, Defense {
         this.windows.put(doom.getUUID(), doom.level().getGameTime() + GUARD_WINDOW);
         CoreBridge.cooldown(doom, this.id(), GUARD_MISS_COOLDOWN);
         CoreBridge.animate(doom, this.id(), "guard_raise", false);
-        CoreBridge.fx(doom, "guard_ready", doom.position(), null, 1.0f);
+        CoreBridge.fx(doom, "guard_ready", CoreBridge.mainHand(doom), null, 1.0f);
         CoreBridge.sfx(doom.level(), "guard_ready", doom.position(), 0.5f, 1.0f);
     }
 

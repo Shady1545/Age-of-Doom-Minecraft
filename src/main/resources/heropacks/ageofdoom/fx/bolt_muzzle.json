@@ -10,26 +10,25 @@
       "speed": 0,
       "color": "F2FFF6",
       "color_end": "4DFF9A",
-      "size": 1.1,
-      "size_end": 0.1,
-      "life": 5,
+      "size": 0.45,
+      "size_end": 0.08,
+      "life": 4,
       "duration": 1
     },
     {
       "kind": "emitter",
       "anchor": "point",
-      "sprite": "ink",
+      "sprite": "ember",
       "shape": "sphere",
-      "radius": 0.12,
+      "radius": 0.1,
       "count": 8,
-      "speed": 0.12,
-      "color": "0A140E",
-      "color_end": "040705",
-      "size": 0.35,
-      "size_end": 0.6,
-      "life": 10,
-      "duration": 1,
-      "render_mode": "blend"
+      "speed": 0.1,
+      "color": "F2FFF6",
+      "color_end": "4DFF9A",
+      "size": 0.1,
+      "size_end": 0.02,
+      "life": 8,
+      "duration": 1
     }
   ]
 }

@@ -10,8 +10,8 @@
       "speed": 0,
       "color": "F2FFF6",
       "color_end": "4DFF9A",
-      "size": 0.3,
-      "size_end": 2.0,
+      "size": 0.15,
+      "size_end": 0.8,
       "life": 7,
       "duration": 1
     },
@@ -25,7 +25,7 @@
       "speed": 0,
       "color": "F2FFF6",
       "color_end": "4DFF9A",
-      "size": 1.2,
+      "size": 0.6,
       "size_end": 0.1,
       "life": 5,
       "duration": 1

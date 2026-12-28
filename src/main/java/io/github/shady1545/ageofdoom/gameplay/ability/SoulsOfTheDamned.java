@@ -55,7 +55,7 @@ public final class SoulsOfTheDamned implements Ability {
 
     @Override
     public void use(ServerPlayer doom) {
-        if (Targeting.around(doom, Targeting.center(doom), SOULS_RADIUS, this.id()).isEmpty()) {
+        if (this.prey(doom).isEmpty()) {
             CoreBridge.refund(doom, this.id());
             DoomGameplay.tell(doom, "ageofdoom.message.no_target");
             return;
@@ -83,9 +83,14 @@ public final class SoulsOfTheDamned implements Ability {
         }
     }
 
+    private List<LivingEntity> prey(ServerPlayer doom) {
+        return Targeting.around(doom, Targeting.center(doom), SOULS_RADIUS, this.id()).stream()
+                .filter(e -> Targeting.isThreat(doom, e)).limit(SOULS_MAX_TARGETS).toList();
+    }
+
     private void release(ServerPlayer doom) {
-        List<LivingEntity> targets = Targeting.around(doom, Targeting.center(doom), SOULS_RADIUS, this.id());
-        int count = Math.min(SOULS_MAX_TARGETS, targets.size());
+        List<LivingEntity> targets = this.prey(doom);
+        int count = targets.size();
         for (int k = 0; k < count; ++k) {
             LivingEntity target = targets.get(k);
             double angle = Math.PI * 2.0 * k / count;

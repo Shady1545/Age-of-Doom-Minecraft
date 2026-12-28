@@ -30,18 +30,20 @@
     {
       "kind": "emitter",
       "anchor": "point",
-      "sprite": "ink",
+      "sprite": "smoke",
       "shape": "ring",
       "radius": 0.9,
       "count": 20,
       "speed": 0.03,
       "color": "0A140E",
       "color_end": "040705",
-      "size": 0.7,
-      "size_end": 1.0,
+      "size": 0.56,
+      "size_end": 0.85,
       "life": 18,
       "duration": 3,
       "render_mode": "blend",
+      "alpha": 0.62,
+      "alpha_end": 0.0,
       "vy": 0.06
     }
   ]

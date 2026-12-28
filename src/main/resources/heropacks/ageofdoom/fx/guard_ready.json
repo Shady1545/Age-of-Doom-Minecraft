@@ -2,16 +2,16 @@
   "layers": [
     {
       "kind": "emitter",
-      "anchor": "right_arm",
+      "anchor": "point",
       "sprite": "ring",
       "shape": "sphere",
-      "radius": 0.02,
+      "radius": 0.01,
       "count": 1,
       "speed": 0,
       "color": "F2FFF6",
       "color_end": "4DFF9A",
-      "size": 0.7,
-      "size_end": 0.2,
+      "size": 0.3,
+      "size_end": 0.1,
       "life": 6,
       "duration": 1
     }

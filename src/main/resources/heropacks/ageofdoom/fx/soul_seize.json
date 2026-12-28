@@ -10,26 +10,29 @@
       "speed": -0.09,
       "color": "4DFF9A",
       "color_end": "1FA35B",
-      "size": 0.7,
-      "size_end": 0.3,
+      "size": 0.4,
+      "size_end": 0.2,
       "life": 12,
-      "duration": 2
+      "duration": 2,
+      "alpha": 0.7
     },
     {
       "kind": "emitter",
       "anchor": "point",
-      "sprite": "ink",
+      "sprite": "smoke",
       "shape": "ring",
       "radius": 1.0,
       "count": 16,
       "speed": -0.08,
       "color": "0A140E",
       "color_end": "040705",
-      "size": 0.7,
-      "size_end": 0.3,
+      "size": 0.56,
+      "size_end": 0.255,
       "life": 14,
       "duration": 2,
-      "render_mode": "blend"
+      "render_mode": "blend",
+      "alpha": 0.62,
+      "alpha_end": 0.0
     }
   ]
 }

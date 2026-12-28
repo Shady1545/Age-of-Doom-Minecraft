@@ -18,18 +18,20 @@
     {
       "kind": "emitter",
       "anchor": "point",
-      "sprite": "ink",
+      "sprite": "smoke",
       "shape": "sphere",
       "radius": 0.4,
       "count": 14,
       "speed": 0.14,
       "color": "0A140E",
       "color_end": "040705",
-      "size": 0.6,
-      "size_end": 0.9,
+      "size": 0.48,
+      "size_end": 0.765,
       "life": 12,
       "duration": 1,
-      "render_mode": "blend"
+      "render_mode": "blend",
+      "alpha": 0.62,
+      "alpha_end": 0.0
     }
   ]
 }

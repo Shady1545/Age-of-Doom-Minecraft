@@ -18,18 +18,20 @@
     {
       "kind": "emitter",
       "anchor": "feet",
-      "sprite": "ink",
+      "sprite": "smoke",
       "shape": "ring",
       "radius": 1.0,
       "count": 40,
       "speed": 0.36,
       "color": "0A140E",
       "color_end": "040705",
-      "size": 1.2,
-      "size_end": 2.0,
+      "size": 0.96,
+      "size_end": 1.7,
       "life": 24,
       "duration": 3,
-      "render_mode": "blend"
+      "render_mode": "blend",
+      "alpha": 0.62,
+      "alpha_end": 0.0
     },
     {
       "kind": "emitter",

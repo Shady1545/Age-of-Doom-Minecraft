@@ -112,10 +112,10 @@ public final class MysticBolt implements Ability {
             long age = doom.level().getGameTime() - e.getValue().startTick();
             float amount = e.getValue().amount(doom.level().getGameTime());
             if (age % 2 == 0) {
-                CoreBridge.fx(doom, "bolt_hand", doom.position(), null, 0.4f + 0.9f * amount);
+                CoreBridge.fx(doom, "bolt_hand", CoreBridge.mainHand(doom), null, 0.4f + 0.9f * amount);
             }
             if (age == BOLT_FULL_CHARGE) {
-                CoreBridge.fx(doom, "bolt_full", doom.position(), null, 1.0f);
+                CoreBridge.fx(doom, "bolt_full", CoreBridge.mainHand(doom), null, 1.0f);
                 CoreBridge.sfx(doom.level(), "bolt_full", doom.position(), 0.8f, 1.0f);
             }
         }

@@ -229,6 +229,7 @@ public final class ControlTests {
         Stage s = new Stage(helper);
         ServerPlayer doom = s.doom(4, 1, 4);
         s.after(Stage.READY, () -> {
+            s.dummy(EntityTypes.COW, 6, 1, 6); // cattle is not an enemy
             Stage.press(doom, DoomIds.SOULS_OF_THE_DAMNED);
             s.near(250, Stage.energy(doom), 0.1, "energy must be given back");
             s.done();

@@ -12,9 +12,15 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ambient.AmbientCreature;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -50,6 +56,14 @@ public final class Targeting {
         return clear(level, from, center(target), context)
                 || clear(level, from, target.getEyePosition(), context)
                 || clear(level, from, target.position().add(0.0, 0.15, 0.0), context);
+    }
+
+    /** Hostile rules alone also allow cows and villagers. Souls only go for something that could be an enemy. */
+    public static boolean isThreat(ServerPlayer doom, LivingEntity target) {
+        if (target instanceof Player || target instanceof Enemy || target instanceof Mob mob && mob.getTarget() == doom) {
+            return true;
+        }
+        return !(target instanceof AgeableMob || target instanceof AmbientCreature || target instanceof WaterAnimal);
     }
 
     /** Hostile targets around a point, nearest first, that the point can see. */

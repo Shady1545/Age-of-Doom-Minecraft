@@ -3,6 +3,7 @@ package io.github.shady1545.ageofdoom.gameplay.test;
 import io.github.shady1545.ageofdoom.gameplay.DoomBalance;
 import io.github.shady1545.ageofdoom.gameplay.DoomGameplay;
 import io.github.shady1545.ageofdoom.gameplay.DoomIds;
+import io.github.shady1545.ageofdoom.gameplay.combat.Targeting;
 import java.util.List;
 import mvhc.core.combat.Combat;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -10,6 +11,10 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.golem.IronGolem;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
 
 /** J1: which defense takes a hit, what it costs and what gets through. */
 public final class DefenseTests {
@@ -232,6 +237,60 @@ public final class DefenseTests {
         });
         s.after(Stage.READY + 20, () -> {
             s.near(100, golem.getHealth(), 0.01, "nobody else is hit, golem health");
+            s.done();
+        });
+    }
+
+    /** Real arrows, not simulated damage: first into the raised hand, then into the barrier. */
+    @GameTest(padding = 24, maxTicks = 160)
+    public void arrowsBounceOffGuardAndBarrier(GameTestHelper helper) {
+        Stage s = new Stage(helper);
+        ServerPlayer doom = s.doom(4, 1, 2);
+        Vec3 from = s.at(4, 2.3, 9);
+        Runnable shoot = () -> {
+            Arrow arrow = new Arrow(s.level, from.x, from.y, from.z, new ItemStack(Items.ARROW), null);
+            arrow.setDeltaMovement(Targeting.center(doom).add(0.0, 0.2, 0.0).subtract(from).normalize().scale(2.0));
+            s.level.addFreshEntity(arrow);
+        };
+        s.after(Stage.READY, () -> {
+            doom.setHealth(100.0f);
+            Stage.look(doom, from);
+            Stage.press(doom, DoomIds.ABSOLUTE_GUARD);
+            shoot.run();
+        });
+        s.after(Stage.READY + 9, () -> {
+            s.check(!DoomGameplay.ABSOLUTE_GUARD.open(doom), "the arrow must use up the guard");
+            s.near(100, doom.getHealth(), 0.01, "health after the guarded arrow");
+            Stage.key(doom, DoomIds.MYSTIC_BARRIER, true);
+            shoot.run();
+        });
+        s.after(Stage.READY + 20, () -> {
+            s.check(Stage.barrier(doom) < 200.0, "the arrow must cost the barrier something");
+            s.near(100, doom.getHealth(), 0.01, "health behind the barrier");
+            s.done();
+        });
+    }
+
+    /** Damage from another hero's ability, which Core's own graph events do not report. */
+    @GameTest(padding = 24, maxTicks = 160)
+    public void counterReturnsAnotherDoomsBolt(GameTestHelper helper) {
+        Stage s = new Stage(helper);
+        ServerPlayer attacker = s.doom(4, 1, 0);
+        ServerPlayer target = s.doom(4, 1, 9);
+        s.after(Stage.READY, () -> {
+            attacker.setHealth(100.0f);
+            target.setHealth(100.0f);
+            Stage.look(attacker, target);
+            Stage.key(attacker, DoomIds.MYSTIC_BOLT, true);
+        });
+        s.after(Stage.READY + 32, () -> {
+            Stage.press(target, DoomIds.ENERGY_COUNTER);
+            Stage.look(attacker, target);
+            Stage.key(attacker, DoomIds.MYSTIC_BOLT, false);
+        });
+        s.after(Stage.READY + 60, () -> {
+            s.near(100, target.getHealth(), 0.01, "the bolt is absorbed, health of the target");
+            s.check(attacker.getHealth() < 100.0f, "the bolt's energy must hit the one who threw it");
             s.done();
         });
     }

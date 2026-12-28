@@ -64,7 +64,7 @@ public final class EnergyCounter implements Ability, Defense {
         this.stances.put(doom.getUUID(), new Stance(doom.level().getGameTime() + COUNTER_WINDOW));
         CoreBridge.cooldown(doom, this.id(), COUNTER_COOLDOWN);
         CoreBridge.animate(doom, this.id(), "counter_wait", true);
-        CoreBridge.fx(doom, "counter_ready", doom.position(), null, 1.0f);
+        CoreBridge.fx(doom, "counter_ready", CoreBridge.mainHand(doom), null, 1.0f);
         CoreBridge.sfx(doom.level(), "counter_ready", doom.position(), 0.8f, 1.0f);
     }
 
@@ -119,7 +119,7 @@ public final class EnergyCounter implements Ability, Defense {
                 this.stances.remove(e.getKey());
                 CoreBridge.stopAnimation(doom, this.id(), "counter_wait");
             } else if (left % 5 == 0) {
-                CoreBridge.fx(doom, "counter_palm", doom.position(), null, 1.0f);
+                CoreBridge.fx(doom, "counter_palm", CoreBridge.mainHand(doom), null, 1.0f);
             }
         }
         for (Return r : List.copyOf(this.returns)) {
