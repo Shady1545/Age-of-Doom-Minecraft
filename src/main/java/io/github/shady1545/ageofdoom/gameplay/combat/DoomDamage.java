@@ -2,6 +2,8 @@ package io.github.shady1545.ageofdoom.gameplay.combat;
 
 import io.github.shady1545.ageofdoom.AgeOfDoom;
 import io.github.shady1545.ageofdoom.gameplay.core.CoreBridge;
+import mvhc.api.HeroApi;
+import mvhc.api.HitKind;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -20,14 +22,14 @@ public final class DoomDamage {
     private DoomDamage() {
     }
 
-    /** Aimed hit. Core's head, arm and leg multipliers apply. */
-    public static boolean aimed(ServerPlayer doom, LivingEntity target, float amount, String type) {
-        return CoreBridge.hurt(target, doom.damageSources().playerAttack(doom), amount, type);
+    /** Report the real delivery method even though Core builds a player attack source. */
+    public static boolean spell(ServerPlayer doom, LivingEntity target, float amount, HitKind kind) {
+        return CoreBridge.withoutHitZones(target, () -> HeroApi.hurt(doom, target, "magic", amount, kind));
     }
 
-    /** Area or guided hit. Body zones are ignored. */
+    /** Grasp throw and impact. Body zones are ignored. */
     public static boolean plain(ServerPlayer doom, LivingEntity target, float amount, String type) {
-        return CoreBridge.withoutHitZones(target, () -> aimed(doom, target, amount, type));
+        return CoreBridge.withoutHitZones(target, () -> HeroApi.hurt(doom, target, type, amount, HitKind.OTHER));
     }
 
     public static boolean soul(ServerPlayer doom, LivingEntity target, float amount) {

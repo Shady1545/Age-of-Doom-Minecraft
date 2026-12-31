@@ -1,4 +1,5 @@
 {
+  "clock": "ticks",
   "length": 24,
   "loop": true,
   "mode": "replace",

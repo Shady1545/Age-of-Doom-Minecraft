@@ -24,7 +24,7 @@ Kahraman kimliği `ageofdoom:doom_v1`. Modelin kendi maskesi, kapüşonu ve pele
 
 Bu bölüm eski önizleme dalına aittir. Güncel paket için [oynanış kılavuzunu](DOOM-V1-GAMEPLAY.md) kullanın.
 
-`./gradlew previewJar` yalnızca görünüm denemesi için dört eşya ekler. Minecraft 26.3 Fabric kurulumunda Core 2.1.1 ve Fabric API yanında tek bir Age of Doom JAR’ı kullan. Komut izni olan test dünyasında aşağıdaki eşyaları alıp dördünü kuşan. Bu sürümde yetenek grafikleri yok.
+`./gradlew previewJar` yalnızca görünüm denemesi için dört eşya ekler. Minecraft 26.3 Fabric kurulumunda Core 2.2.0 ve Fabric API yanında tek bir Age of Doom JAR’ı kullan. Komut izni olan test dünyasında aşağıdaki eşyaları alıp dördünü kuşan. Bu sürümde yetenek grafikleri yok.
 
 ```text
 /mvhc item give @s ageofdoom:test_head

@@ -160,7 +160,7 @@ public final class MysticBolt implements Ability {
         if (struck != null) {
             Vec3 point = at;
             this.end(b, BoltEnd.TARGET, point);
-            DoomDamage.plain(b.owner, struck, b.damage, "magic");
+            DoomDamage.spell(b.owner, struck, b.damage, mvhc.api.HitKind.PROJECTILE);
             return;
         }
         if (wall.getType() != HitResult.Type.MISS) {

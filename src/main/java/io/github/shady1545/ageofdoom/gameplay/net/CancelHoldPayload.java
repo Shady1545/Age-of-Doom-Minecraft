@@ -3,6 +3,7 @@ package io.github.shady1545.ageofdoom.gameplay.net;
 import io.github.shady1545.ageofdoom.AgeOfDoom;
 import io.github.shady1545.ageofdoom.gameplay.DoomIds;
 import io.github.shady1545.ageofdoom.gameplay.core.CoreBridge;
+import mvhc.api.HeroApi;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -28,8 +29,9 @@ public record CancelHoldPayload() implements CustomPacketPayload {
     public static void register() {
         PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
         ServerPlayNetworking.registerGlobalReceiver(TYPE, (payload, context) -> {
-            CoreBridge.stopMove(context.player(), DoomIds.MYSTIC_BOLT, "cancelled");
-            CoreBridge.stopMove(context.player(), DoomIds.DOOMS_GRASP, "cancelled");
+            if (!CoreBridge.isDoom(context.player())) return;
+            HeroApi.cancel(context.player(), DoomIds.MYSTIC_BOLT, "cancelled");
+            HeroApi.cancel(context.player(), DoomIds.DOOMS_GRASP, "cancelled");
         });
     }
 }

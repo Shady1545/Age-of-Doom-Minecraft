@@ -7,7 +7,6 @@ import java.util.function.Supplier;
 import mvhc.api.HeroApi;
 import mvhc.combat.DamageFlow;
 import mvhc.config.ServerPolicy;
-import mvhc.core.HeroCombat;
 import mvhc.core.anim.ClipPlayback;
 import mvhc.core.gore.HitZones;
 import mvhc.net.Net;
@@ -45,7 +44,7 @@ public final class CoreBridge {
 
     /** False for Doom, teammates, own pets, creative and spectating players and players PvP rules protect. */
     public static boolean hostile(ServerPlayer doom, LivingEntity target, String ability) {
-        if (!HeroCombat.hostile(doom, target)) {
+        if (!HeroApi.mayTarget(doom, target)) {
             return false;
         }
         return !(target instanceof Player) || !ServerPolicy.moveBlockedInPvp(DoomIds.HERO, ability);

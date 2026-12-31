@@ -51,7 +51,8 @@ public final class MysticBlast implements Ability {
         CoreBridge.sfx(doom.level(), "blast_burst", center, 1.2f, 1.0f);
         for (LivingEntity target : Targeting.around(doom, center, BLAST_RADIUS, this.id())) {
             double near = Targeting.distanceToBox(center, target.getBoundingBox()) / BLAST_RADIUS;
-            boolean struck = DoomDamage.plain(doom, target, (float) lerp(BLAST_DAMAGE_CENTER, BLAST_DAMAGE_EDGE, near), "magic");
+            boolean struck = DoomDamage.spell(doom, target,
+                    (float) lerp(BLAST_DAMAGE_CENTER, BLAST_DAMAGE_EDGE, near), mvhc.api.HitKind.AREA);
             // Someone who blocked the blast is not thrown by it either.
             if (!struck || !target.isAlive() || !Targeting.canBind(target)) {
                 continue;

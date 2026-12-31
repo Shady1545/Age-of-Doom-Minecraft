@@ -69,8 +69,21 @@ def registerDoomCheck = { String name, String mode ->
 }
 def verifyDoom = registerDoomCheck('verifyDoom', 'test')
 def validateDoomPack = registerDoomCheck('validateDoomPack', 'pack')
+def verifyDoomJar = tasks.register('verifyDoomJar') {
+    group = 'verification'
+    def artifact = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    inputs.file(artifact)
+    doLast {
+        new java.util.zip.ZipFile(artifact.get().asFile).withCloseable { archive ->
+            def stale = archive.entries().findAll { entry ->
+                entry.name ==~ /.*\/(CoreDamageMixin|CoreGuardMixin|LivingEntityAccessor|SuitHealth)(\$.*)?\.class/
+            }
+            if (stale) throw new GradleException("Stale Core 2.1 classes in Doom JAR. Run clean build. Found: ${stale}")
+        }
+    }
+}
 check {
-    dependsOn verifyDoom
+    dependsOn verifyDoom, verifyDoomJar
     if (doomPack.exists()) dependsOn validateDoomPack
     else doLast { logger.lifecycle('Doom gameplay pack absent. Run validateDoomPack after integrating the pack.') }
 }

@@ -7,7 +7,9 @@ import java.nio.file.*;
 import java.util.*;
 import java.util.zip.GZIPInputStream;
 import javax.imageio.ImageIO;
+import mvhc.pack.PackCheck;
 import mvhc.pack.Packs;
+import mvhc.runtime.HealthKeep;
 import net.minecraft.SharedConstants;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.Bootstrap;
@@ -30,6 +32,15 @@ public final class DoomChecks {
                     archive.put(root.relativize(path).toString().replace(File.separatorChar, '/'), Files.readAllBytes(path));
             }
             validate(archive);
+            var issues = PackCheck.folder(root);
+            require(issues.isEmpty(), "Core PackCheck: " + issues);
+            var hero = com.google.gson.JsonParser.parseString(Files.readString(root.resolve("heroes/doom_v1.json"))).getAsJsonObject();
+            require(HealthKeep.proportional(hero), "Doom must keep health ratio");
+            for (float hp : new float[] {0, 1, 10, 20}) {
+                float suited = HealthKeep.rescaled(hp, 20, 100);
+                require(suited == hp * 5 && HealthKeep.rescaled(suited, 100, 20) == hp,
+                        "Health ratio failed at " + hp);
+            }
             System.out.println("Doom pack passed Core checks: " + archive.size() + " files");
             return;
         }
