@@ -12,3 +12,5 @@ out/
 hs_err_pid*
 .env
 /Core/*.jar
+/.sound-masters/
+__pycache__/
