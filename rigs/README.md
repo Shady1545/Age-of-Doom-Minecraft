@@ -15,3 +15,15 @@ Blender 5.3 dosyası Pose Mode ile açılır. Ön yön -Y, yukarı +Z. 16 piksel
 1. AOD_Rig → Object Properties → Custom Properties bölümünde Profile = 1 seç. Motion_chest göğüs, Motion_hips kalça kuvvetidir. Motion ikisini birlikte kontrol eder. Motion = 0, Profile = 0 veya Rigid_armor = 1 hareketi kapatır. Bunlar anında uygulanır. Rigid_armor elle ayarlanır.
 2. Yeni animasyon veya zaman aralığı için Scripting → Text Editor içinden gömülü Bake Motion.py metnini seç ve Alt+P ile çalıştır. Her klip için ayrı bir dosya kopyası kullan. Betik yalnızca AOD_MotionCache üzerindeki ikincil hareket kaydını yeniler. Ana poz anahtarlarını değiştirmez. Kaydetmeden önce sonucu kontrol et.
 3. Mass (kütle), Stiffness (yay sertliği), Damping (sönüm), kare hızı veya ana pozlar değişince hesabı yeniden çalıştır. Model, göğüs ve pelvisin dünya uzayındaki ivmesini kullanır. Kumaş çarpışması hesaplamaz. Sert panellere bağlarken hareketi kapat.
+
+## Erkek profili · yürüyüş
+
+[AgeOfDoom-Walk.blend](AgeOfDoom-Walk.blend) içinde Space ile yerinde yürüyüşü oynat. [Walk.mp4](Walk.mp4) dört tekrar gösterir. 20 fps hızında 1–20 kareleri oynatılır. 1 ve 11 çift temas, 6 ve 16 geçiş pozlarıdır. 21. kare ilk pozun kopyasıdır.
+
+Anjello Rig v3.4 içindeki Normal CMotion Walk bölümünden 19 eğri okunur. Kol, omuz, gövde ve baş kanalları ortak iskelete uyarlanır. Ayak hedefleri kalça ve diz açılarına çevrilir. Ayrı ayak kemiği olmadığı için bot tabanını hizalamak üzere bacak uzunluğu yerel Y ekseninde %3'ten az değişir. Dışa aktarırken ölçek kanallarını koru. Bir saniyelik döngü ve 100 kaynak birimi başına bir Blender birimi bu uyarlama için seçildi. Cinema 4D oynatımıyla birebir eşleşme doğrulanmadı.
+
+Blender 5.3 ile depo kökünde yeniden üretmek için aşağıdaki komutta yerel kaynak dosyanın yolunu kullan. Okuyucu yalnızca incelenen sıkıştırılmamış v3.4 dosya düzenini destekler. Kaynak C4D depoya eklenmedi.
+
+```powershell
+blender -b --factory-startup --disable-autoexec rigs/AgeOfDoom-V1.blend --python-exit-code 1 --python tools/rig/walk.py -- "Anjello Rig v3.4.c4d"
+```
