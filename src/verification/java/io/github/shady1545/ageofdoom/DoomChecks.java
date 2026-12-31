@@ -1,5 +1,7 @@
 package io.github.shady1545.ageofdoom;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import io.github.shady1545.ageofdoom.visuals.DoomEffect;
 import io.netty.buffer.Unpooled;
 import java.io.*;
@@ -10,6 +12,8 @@ import javax.imageio.ImageIO;
 import mvhc.pack.PackCheck;
 import mvhc.pack.Packs;
 import mvhc.runtime.HealthKeep;
+import mvhc.sfx.PackSfxGen;
+import mvhc.sfx.PackSound;
 import net.minecraft.SharedConstants;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.Bootstrap;
@@ -34,7 +38,8 @@ public final class DoomChecks {
             validate(archive);
             var issues = PackCheck.folder(root);
             require(issues.isEmpty(), "Core PackCheck: " + issues);
-            var hero = com.google.gson.JsonParser.parseString(Files.readString(root.resolve("heroes/doom_v1.json"))).getAsJsonObject();
+            var hero = JsonParser.parseString(Files.readString(root.resolve("heroes/doom_v1.json"))).getAsJsonObject();
+            checkMedia(root, hero);
             require(HealthKeep.proportional(hero), "Doom must keep health ratio");
             for (float hp : new float[] {0, 1, 10, 20}) {
                 float suited = HealthKeep.rescaled(hp, 20, 100);
@@ -69,6 +74,39 @@ public final class DoomChecks {
         require(pack.of(Packs.Section.HEROES).containsKey("doom_v1"), "Missing heroes/doom_v1.json");
         issues.addAll(Packs.validate("ageofdoom", pack.meta, pack.data, archive));
         require(issues.isEmpty(), "Core issues: " + issues);
+    }
+
+    private static void checkMedia(Path root, JsonObject hero) throws IOException {
+        var assets = root.resolve("assets/ageofdoom");
+        var icons = new HashSet<String>();
+        for (var power : hero.getAsJsonArray("powers")) {
+            for (var item : power.getAsJsonObject().getAsJsonArray("abilities")) {
+                var ability = item.getAsJsonObject();
+                String path = "textures/gui/hud/power/" + ability.get("id").getAsString() + ".png";
+                require(icons.add(path) && ("ageofdoom:" + path).equals(ability.get("icon").getAsString()), path);
+                var image = ImageIO.read(assets.resolve(path).toFile());
+                require(image.getWidth() == 16 && image.getHeight() == 16 && image.getColorModel().hasAlpha(), path);
+            }
+        }
+        var defs = new TreeMap<String, JsonObject>();
+        try (var files = Files.newDirectoryStream(root.resolve("sfx"), "*.json")) {
+            for (var path : files) {
+                String id = path.getFileName().toString().replace(".json", "");
+                defs.put(id, JsonParser.parseString(Files.readString(path)).getAsJsonObject());
+            }
+        }
+        var events = JsonParser.parseString(PackSfxGen.buildSoundsJson("ageofdoom", defs, "{}")).getAsJsonObject();
+        for (String id : defs.keySet()) {
+            String event = PackSound.eventKey("ageofdoom", id, 0, 0).substring("ageofdoom:".length());
+            require(events.has(event), "Missing sound event " + event);
+            var sound = events.getAsJsonObject(event).getAsJsonArray("sounds").get(0);
+            var ref = sound.isJsonObject() ? sound.getAsJsonObject().get("name") : sound;
+            require(("ageofdoom:doom/" + id).equals(ref.getAsString()), event + " -> " + ref);
+            byte[] ogg = Files.readAllBytes(assets.resolve("sounds/doom/" + id + ".ogg"));
+            require(ogg.length > 44 && ogg[0]=='O' && ogg[1]=='g' && ogg[2]=='g' && ogg[3]=='S', id);
+        }
+        require(icons.size() == 10 && defs.size() == 25, "Incomplete Doom media");
+        System.out.println("Verified 10 power icons and 25 Core sound event mappings");
     }
 
     private static void checkNetwork() {

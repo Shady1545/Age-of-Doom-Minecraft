@@ -9,17 +9,11 @@
   "loop": false,
   "layers": [
     {
-      "files": ["minecraft:entity.generic.explode"],
-      "volume": 0.45,
-      "pitch": 1.5,
-      "delay_ticks": 0,
-      "probability": 1.0,
-      "weight": 1
-    },
-    {
-      "files": ["minecraft:block.amethyst_cluster.break"],
-      "volume": 0.7,
-      "pitch": 0.6,
+      "files": [
+        "ageofdoom:doom/bolt_hit"
+      ],
+      "volume": 1.0,
+      "pitch": 1.0,
       "delay_ticks": 0,
       "probability": 1.0,
       "weight": 1

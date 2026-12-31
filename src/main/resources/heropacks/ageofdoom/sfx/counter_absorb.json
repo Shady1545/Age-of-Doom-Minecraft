@@ -9,17 +9,11 @@
   "loop": false,
   "layers": [
     {
-      "files": ["minecraft:entity.allay.item_taken"],
-      "volume": 0.8,
-      "pitch": 0.5,
-      "delay_ticks": 0,
-      "probability": 1.0,
-      "weight": 1
-    },
-    {
-      "files": ["minecraft:block.conduit.deactivate"],
-      "volume": 0.6,
-      "pitch": 1.4,
+      "files": [
+        "ageofdoom:doom/counter_absorb"
+      ],
+      "volume": 1.0,
+      "pitch": 1.0,
       "delay_ticks": 0,
       "probability": 1.0,
       "weight": 1

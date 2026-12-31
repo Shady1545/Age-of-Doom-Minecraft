@@ -9,9 +9,11 @@
   "loop": false,
   "layers": [
     {
-      "files": ["minecraft:block.beacon.deactivate"],
-      "volume": 0.5,
-      "pitch": 1.4,
+      "files": [
+        "ageofdoom:doom/barrier_close"
+      ],
+      "volume": 1.0,
+      "pitch": 1.0,
       "delay_ticks": 0,
       "probability": 1.0,
       "weight": 1

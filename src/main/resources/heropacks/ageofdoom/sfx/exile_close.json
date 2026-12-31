@@ -9,18 +9,12 @@
   "loop": false,
   "layers": [
     {
-      "files": ["minecraft:block.end_portal_frame.fill"],
-      "volume": 0.8,
-      "pitch": 0.5,
+      "files": [
+        "ageofdoom:doom/exile_close"
+      ],
+      "volume": 1.0,
+      "pitch": 1.0,
       "delay_ticks": 0,
-      "probability": 1.0,
-      "weight": 1
-    },
-    {
-      "files": ["minecraft:entity.enderman.teleport"],
-      "volume": 0.6,
-      "pitch": 0.5,
-      "delay_ticks": 2,
       "probability": 1.0,
       "weight": 1
     }

@@ -9,9 +9,11 @@
   "loop": false,
   "layers": [
     {
-      "files": ["minecraft:item.armor.equip_netherite"],
-      "volume": 0.8,
-      "pitch": 1.2,
+      "files": [
+        "ageofdoom:doom/guard_ready"
+      ],
+      "volume": 1.0,
+      "pitch": 1.0,
       "delay_ticks": 0,
       "probability": 1.0,
       "weight": 1

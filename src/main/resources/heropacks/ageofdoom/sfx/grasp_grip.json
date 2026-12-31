@@ -9,17 +9,11 @@
   "loop": false,
   "layers": [
     {
-      "files": ["minecraft:entity.evoker.prepare_attack"],
-      "volume": 0.5,
-      "pitch": 1.4,
-      "delay_ticks": 0,
-      "probability": 1.0,
-      "weight": 1
-    },
-    {
-      "files": ["minecraft:block.sculk_shrieker.step"],
-      "volume": 0.8,
-      "pitch": 0.6,
+      "files": [
+        "ageofdoom:doom/grasp_grip"
+      ],
+      "volume": 1.0,
+      "pitch": 1.0,
       "delay_ticks": 0,
       "probability": 1.0,
       "weight": 1

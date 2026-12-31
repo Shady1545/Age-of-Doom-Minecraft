@@ -9,17 +9,11 @@
   "loop": false,
   "layers": [
     {
-      "files": ["minecraft:entity.illusioner.mirror_move"],
-      "volume": 0.8,
-      "pitch": 0.7,
-      "delay_ticks": 0,
-      "probability": 1.0,
-      "weight": 1
-    },
-    {
-      "files": ["minecraft:block.fire.extinguish"],
-      "volume": 0.3,
-      "pitch": 0.6,
+      "files": [
+        "ageofdoom:doom/teleport_out"
+      ],
+      "volume": 1.0,
+      "pitch": 1.0,
       "delay_ticks": 0,
       "probability": 1.0,
       "weight": 1

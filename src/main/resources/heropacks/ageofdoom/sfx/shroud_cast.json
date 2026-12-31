@@ -9,26 +9,12 @@
   "loop": false,
   "layers": [
     {
-      "files": ["minecraft:entity.illusioner.cast_spell"],
-      "volume": 0.8,
-      "pitch": 0.6,
+      "files": [
+        "ageofdoom:doom/shroud_cast"
+      ],
+      "volume": 1.0,
+      "pitch": 1.0,
       "delay_ticks": 0,
-      "probability": 1.0,
-      "weight": 1
-    },
-    {
-      "files": ["minecraft:entity.phantom.flap"],
-      "volume": 0.8,
-      "pitch": 0.5,
-      "delay_ticks": 0,
-      "probability": 1.0,
-      "weight": 1
-    },
-    {
-      "files": ["minecraft:ambient.cave"],
-      "volume": 0.4,
-      "pitch": 0.8,
-      "delay_ticks": 4,
       "probability": 1.0,
       "weight": 1
     }

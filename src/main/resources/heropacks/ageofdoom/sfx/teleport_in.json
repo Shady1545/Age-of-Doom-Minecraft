@@ -9,17 +9,11 @@
   "loop": false,
   "layers": [
     {
-      "files": ["minecraft:entity.enderman.teleport"],
-      "volume": 0.6,
-      "pitch": 0.6,
-      "delay_ticks": 0,
-      "probability": 1.0,
-      "weight": 1
-    },
-    {
-      "files": ["minecraft:entity.breeze.wind_burst"],
-      "volume": 0.4,
-      "pitch": 0.6,
+      "files": [
+        "ageofdoom:doom/teleport_in"
+      ],
+      "volume": 1.0,
+      "pitch": 1.0,
       "delay_ticks": 0,
       "probability": 1.0,
       "weight": 1
