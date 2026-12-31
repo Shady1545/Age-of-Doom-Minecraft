@@ -125,6 +125,30 @@ public final class DoomChecks {
     }
 
     private static void checkModel(Path root) throws IOException {
+        try (var in = new DataInputStream(new BufferedInputStream(
+                Files.newInputStream(root.resolve("doom_rg.clips"))))) {
+            require(in.readInt() == 0x52473031, "R-G motion header");
+            for (int expected : new int[]{75, 40, 20}) {
+                require(in.readInt() == expected, "Unexpected Quaternius clip length");
+                float minKnee = Float.POSITIVE_INFINITY, maxKnee = Float.NEGATIVE_INFINITY;
+                for (int frame = 0; frame < expected; frame++) {
+                    for (int channel = 0; channel < 13; channel++) {
+                        float value = in.readFloat();
+                        require(Float.isFinite(value) && Math.abs(value) <= Math.PI, "Invalid motion");
+                        if (channel == 8 || channel == 11) {
+                            require(value >= 0 && value <= Math.toRadians(100), "R-G knee limit");
+                            minKnee = Math.min(minKnee, value);
+                            maxKnee = Math.max(maxKnee, value);
+                        }
+                        if (channel == 2 || channel == 5)
+                            require(value <= 0 && value >= -2, "R-G elbow limit");
+                        if (channel == 12) require(Math.abs(value) < .2f, "Boot offset");
+                    }
+                }
+                if (expected < 75) require(maxKnee - minKnee > .5f, "Missing stride");
+            }
+            require(in.read() == -1, "Trailing R-G samples");
+        }
         for (int i = 0; i < 4; i++) {
             var image = ImageIO.read(root.resolve("textures/entity/doom_" + i + ".png").toFile());
             require(image.getWidth() == 2048 && image.getHeight() == 2048, "Texture " + i);

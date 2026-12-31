@@ -1,6 +1,7 @@
 package io.github.shady1545.ageofdoom.client.model.mixin;
 
 import io.github.shady1545.ageofdoom.client.model.DoomMesh;
+import io.github.shady1545.ageofdoom.client.model.DoomMovement;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -28,7 +29,7 @@ abstract class DoomBodyMixin {
         var player = level == null ? null : level.getEntity(s.id);
         if (player == null || !"ageofdoom:doom_v1".equals(HeroApi.heroOf(player))) return true;
         model.setupAnim(s);
-        return !DoomMesh.submit(out, pose, s.distanceToCameraSq > 256 ? 1 : 0, light, overlay, color, s,
+        return !DoomMesh.submit(out, pose, s.distanceToCameraSq > 256 ? 1 : 0, light, overlay, color, s, DoomMovement.sample(s, player),
             model.head, model.body, model.rightArm, model.leftArm, model.rightLeg, model.leftLeg);
     }
 }

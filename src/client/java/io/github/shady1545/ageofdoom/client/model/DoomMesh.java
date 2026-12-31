@@ -13,47 +13,14 @@ import net.minecraft.resources.Identifier;
 
 public final class DoomMesh {
     // ModelPart is shared across players. Capture joint angles at submission time.
-    private record Joint(float pivot, float depth, float sin, float cosMinusOne, float upperPitch, boolean twist) {
-        static final Joint REST = new Joint(0, 0, 0, 0, 0, false);
+    private record Joint(float pivot, float depth, float sin, float cosMinusOne) {
+        static final Joint REST = new Joint(0, 0, 0, 0);
 
-        static Joint of(int bone, AvatarRenderState s) {
-            if (bone == 0 || s == null || s.isPassenger || s.isVisuallySwimming || s.isFallFlying
-                    || s.isAutoSpinAttack || s.deathTime > 0) return REST;
-            float speed = Math.clamp(s.walkAnimationSpeed, 0f, 1f);
-            float phase = s.walkAnimationPos * .6662f;
-            float swing = (float) Math.sin(phase);
-            float side = bone == 2 || bone == 4 ? 1 : -1;
-            // In Minecraft local space positive X rotation sends the shin backward.
-            float angle;
-            float pivot;
-            float depth = 0;
-            switch (bone) {
-                case 1 -> {
-                    angle = .075f * speed * (float) Math.cos(phase);
-                    pivot = 0;
-                }
-                case 2, 3 -> {
-                    if (s.isUsingItem || s.swingAnimation > 0 ||
-                            !(bone == 2 ? s.rightHandItemStack : s.leftHandItemStack).isEmpty()) return REST;
-                    angle = -.12f - .26f * speed * (.5f + .5f * side * (float) Math.cos(phase));
-                    pivot = 4.05f;
-                    depth = .34f;
-                }
-                case 4, 5 -> {
-                    float lift = Math.max(0, side * swing);
-                    angle = .55f * speed * lift * lift + (s.isCrouching ? .24f : 0f);
-                    pivot = 5.5f;
-                }
-                case 6 -> {
-                    angle = Math.clamp(.012f * s.capeLean + speed * (.19f + .045f * swing)
-                            + .015f * (float) Math.sin(s.ageInTicks * .105f), 0f, .65f);
-                    pivot = 1;
-                    depth = 3;
-                }
-                default -> throw new IllegalArgumentException("Doom bone " + bone);
-            }
-            return angle == 0 ? REST : new Joint(pivot/16, depth/16,
-                    (float) Math.sin(angle), (float) Math.cos(angle)-1, bone == 4 || bone == 5 ? -.48f * angle : 0f, bone == 1);
+        static Joint of(int bone, float angle) {
+            if (angle == 0) return REST;
+            float pivot = bone == 6 ? 1 : bone < 4 ? 4.05f : 5.5f;
+            float depth = bone == 6 ? 3 : bone < 4 ? .34f : 0;
+            return new Joint(pivot/16, depth/16, (float) Math.sin(angle), (float) Math.cos(angle)-1);
         }
     }
 
@@ -89,20 +56,12 @@ public final class DoomMesh {
                     if (joint != Joint.REST && weight > 0) {
                         // Blend the parent and child transforms at the shared cutting rings.
                         float a = weight * joint.cosMinusOne, b = weight * joint.sin;
-                        if (joint.twist) {
-                            float dx = a*x + b*z, dnx = a*nx + b*nz;
-                            z += a*z - b*x;
-                            nz += a*nz - b*nx;
-                            x += dx;
-                            nx += dnx;
-                        } else {
-                            float dy = y-joint.pivot, dz = z-joint.depth;
-                            y += a*dy - b*dz;
-                            z += b*dy + a*dz;
-                            float dny = a*ny - b*nz;
-                            nz += b*ny + a*nz;
-                            ny += dny;
-                        }
+                        float dy = y-joint.pivot, dz = z-joint.depth;
+                        y += a*dy - b*dz;
+                        z += b*dy + a*dz;
+                        float dny = a*ny - b*nz;
+                        nz += b*ny + a*nz;
+                        ny += dny;
                         if (weight < 1) {
                             float inv = org.joml.Math.invsqrt(nx*nx + ny*ny + nz*nz);
                             nx *= inv;
@@ -152,16 +111,34 @@ public final class DoomMesh {
     }
 
     public static boolean submit(SubmitNodeCollector out, PoseStack pose, int lod, int light,
-                          int overlay, int color, AvatarRenderState state, ModelPart... parts) {
+                          int overlay, int color, AvatarRenderState state, float[] movement,
+                          ModelPart head, ModelPart body, ModelPart rightArm, ModelPart leftArm,
+                          ModelPart rightLeg, ModelPart leftLeg) {
+        ModelPart[] parts = {head, body, rightArm, leftArm, rightLeg, leftLeg};
         if (LEVELS[lod].length == 0) return false;
         for (Batch batch : LEVELS[lod]) {
             ModelPart part = parts[batch.bone == 6 ? 1 : batch.bone];
             if (part == null) continue;
-            Joint joint = Joint.of(batch.bone, state);
             pose.pushPose();
-            part.translateAndRotate(pose);
-            // Split the bend around the vanilla stride so the boot doesn't trail the knee.
-            if (joint.upperPitch != 0) pose.rotate(com.mojang.math.Axis.XP, joint.upperPitch);
+            if (movement != null) pose.translate(0, movement[12], 0);
+            int offset = (batch.bone-2)*3;
+            boolean animated = movement != null && batch.bone >= 2 && batch.bone <= 5
+                    && Float.isFinite(movement[offset]);
+            float angle = 0;
+            if (animated) {
+                pose.translate(part.x/16, part.y/16, part.z/16);
+                pose.rotate(com.mojang.math.Axis.ZP, -movement[offset+1]);
+                pose.rotate(com.mojang.math.Axis.XP, movement[offset]);
+                pose.scale(part.xScale, part.yScale, part.zScale);
+                angle = movement[offset+2];
+            } else {
+                part.translateAndRotate(pose);
+                if (batch.bone == 6 && state != null) {
+                    float clearance = movement != null ? (float) Math.toRadians(18) : 0;
+                    angle = Math.clamp(state.capeLean * .012f, clearance, .65f);
+                }
+            }
+            Joint joint = Joint.of(batch.bone, angle);
             out.submitCustomGeometry(pose, RenderTypes.entityCutout(batch.texture),
                 (p, buffer) -> batch.render(p, buffer, light, overlay, color, joint));
             pose.popPose();

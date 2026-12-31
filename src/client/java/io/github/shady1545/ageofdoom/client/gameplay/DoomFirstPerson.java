@@ -26,7 +26,7 @@ public final class DoomFirstPerson {
 
             @Override
             public void draw(PoseStack poses, Draw draw, int light, AbstractClientPlayer player, TrueFirstPerson.Frame frame) {
-                DoomMesh.submit(draw.collector(), poses, 0, light, OverlayTexture.NO_OVERLAY, -1, null, null,
+                DoomMesh.submit(draw.collector(), poses, 0, light, OverlayTexture.NO_OVERLAY, -1, null, null, null, null,
                         shown(frame.model().rightArm), shown(frame.model().leftArm), null, null);
             }
         });

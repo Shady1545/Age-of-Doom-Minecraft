@@ -64,3 +64,26 @@ blender -b --factory-startup --disable-autoexec rigs/AgeOfDoom-RG-Doom.blend --p
 blender -b --factory-startup --disable-autoexec rigs/AgeOfDoom-RG-Doom.blend --python-exit-code 1 --python tools/export_doom.py
 .\gradlew.bat build
 ```
+
+### Hazır hareketler · Quaternius
+
+[Önizleme](Doom-Movement.mp4) · [Animasyonlu Blender dosyası](Doom-Movement.blend)
+
+[Quaternius Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) Standard, CC0 1.0. [Kullanılan glTF ve BIN dosyaları](https://github.com/J-Ponzo/gltf-universal-animation-library/tree/e24c23cf2a1323488a3faa226ea7ea21f644b73e/glTF). R-G paketinde bu kliplerin yerel karşılığı bulunamadı.
+
+| Action | 30 fps döngü | Videoda başlangıç |
+| --- | --- | --- |
+| Idle_Loop | 75 kare | 0 sn |
+| Walk_Loop | 40 kare | 2,5 sn |
+| Sprint_Loop | 20 kare | 6,5 sn |
+
+Action Editor içinde Quaternius adlı kayıtları seç ve zaman aralığını 1 ile ilgili kare sayısı arasına ayarla. Döngü sonundaki ek anahtar ilk kareyi tekrarlar. Nötr model dışa aktarımı için AgeOfDoom-RG-Doom.blend kullan.
+
+Aktarım kol ve bacak yönlerini, dört eklemin bükülmesini ve bot tabanından hesaplanan yükseklik düzeltmesini içerir. Ayrı ayak bileği olmadığı için bacak açıları ölçeklendi. Omuz açıklığı ve diz sınırları zırha göre kısıtlandı. Kafa, bakış, pelerin ve gövde yönünü oyun yönetir. Yerde normal duruş sırasında mesafeye göre adım örneklenir. Aktif Core atışı, saldırı, eşya kullanımı ve özel pozlar mevcut modele bırakılır. Birinci şahıs bu klipleri kullanmaz. Blender videosu klipleri özgün süresinde oynatır.
+
+Aynı klasördeki Standard glTF ve BIN ile depo kökünden yeniden üretim için
+
+```powershell
+blender -b --factory-startup --disable-autoexec rigs/AgeOfDoom-RG-Doom.blend --python-exit-code 1 --python tools/rig/retarget_ual.py -- "AnimationLibrary_Godot_Standard.gltf"
+.\gradlew.bat build
+```
