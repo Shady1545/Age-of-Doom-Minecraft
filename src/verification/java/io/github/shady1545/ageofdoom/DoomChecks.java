@@ -132,17 +132,29 @@ public final class DoomChecks {
         for (int lod = 0; lod < 2; lod++) {
             try (var in = new DataInputStream(new BufferedInputStream(new GZIPInputStream(
                     Files.newInputStream(root.resolve("doom_" + lod + ".mesh.gz")))))) {
-                require(in.readInt() == 0x414f4431, "Mesh header");
+                require(in.readInt() == 0x414f4432, "Mesh header");
                 int groups = in.readInt(), bones = 0, total = 0;
                 for (int i=0; i<groups; i++) {
                     int bone=in.readUnsignedByte(), texture=in.readUnsignedByte(), size=in.readInt();
-                    require(bone < 6 && texture < 4 && size > 0 && size % 3 == 0, "Invalid batch");
+                    require(bone < 7 && texture < 4 && size > 0 && size % 3 == 0, "Invalid batch");
                     bones |= 1 << bone;
                     total += size/3;
-                    for (int n=0; n<size*8; n++) require(Float.isFinite(in.readFloat()), "Invalid vertex");
+                    boolean upper = false, lower = false, blended = false;
+                    for (int n=0; n<size; n++) {
+                        for (int j=0; j<8; j++) require(Float.isFinite(in.readFloat()), "Invalid vertex");
+                        float w = in.readFloat();
+                        require(w >= 0 && w <= 1, "Invalid skin weight");
+                        if (bone == 0) require(w == 0, "Mask must stay rigid");
+                        if (bone >= 2 && bone <= 5 && texture == 3) require(w == 1, "Detached armor");
+                        upper |= w == 0;
+                        lower |= w == 1;
+                        blended |= w > .01f && w < .99f;
+                    }
+                    if ((texture == 0 && bone > 0) || bone == 6)
+                        require(upper && lower && blended, "Missing R-G joint weights " + bone);
                 }
-                require(bones == 63 && total < (lod == 0 ? 30000 : 7000) && in.read() == -1, "LOD " + lod);
-                System.out.println("LOD " + lod + " passed: " + total + " triangles, six pivots");
+                require(bones == 127 && total < (lod == 0 ? 30000 : 7000) && in.read() == -1, "LOD " + lod);
+                System.out.println("LOD " + lod + " passed: " + total + " triangles, six pivots plus cape");
             }
         }
     }

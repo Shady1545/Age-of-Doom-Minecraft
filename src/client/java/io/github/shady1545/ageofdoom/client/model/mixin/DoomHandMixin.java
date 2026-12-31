@@ -24,7 +24,7 @@ abstract class DoomHandMixin {
         var player = Minecraft.getInstance().player;
         if (player == null || !"ageofdoom:doom_v1".equals(HeroApi.heroOf(player))) return true;
         PlayerModel model = (PlayerModel) ((AvatarRenderer<?>)(Object)this).getModel();
-        return !DoomMesh.submit(out, pose, 0, light, overlay, -1, null, null,
+        return !DoomMesh.submit(out, pose, 0, light, overlay, -1, null, null, null,
             arm == model.rightArm ? arm : null, arm == model.leftArm ? arm : null, null, null);
     }
 }

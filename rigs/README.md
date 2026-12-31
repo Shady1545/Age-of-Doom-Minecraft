@@ -47,3 +47,20 @@ New CMotion Walk içindeki 15 kanal el ve ayak hedeflerini, gövde dönüşünü
 blender -b --factory-startup --disable-autoexec "R-G_Rig_v1.0.blend" --python-exit-code 1 --python tools/rig/rg_female.py
 blender -b --factory-startup --disable-autoexec rigs/AgeOfDoom-RG-Female.blend --python-exit-code 1 --python tools/rig/check_rg.py
 ```
+
+## R-G MC Rig · Doom erkek sürümü
+
+[Blender dosyası](AgeOfDoom-RG-Doom.blend) · [Test pozu](RG-Doom.png) · [Kontroller](RG-Doom-Controls.png)
+
+Ra-gu'nun [R-G MC Rig v1.0](https://github.com/Ra-guyt/R-G_Simple_Minecraft_Rig/tree/e141304) standart sürümü ve kullanıcının Doctor_Doom_HD_v002 modeli kullanıldı. [MIT bildirimi](RG-LICENSE.txt) Blender dosyasına gömüldü. Model ve dokular ayrı kaynaklardır.
+
+- 38 parça, normal genişlikte kollar, tek dirsek ve diz, Hip ve Chest ile yönetilen bend gövdesi, ayrı Cape kontrolü. Baş, botlar ve manşetler sert bağlıdır.
+- AOD2 dosyaları köşe başına bir eklem ağırlığı taşır. İstemci Minecraft'ın verdiği pozu temel alır. Adım fazına göre diz ve dirsek katkısı, gövde dönüşü ve pelerin açısı hesaplanır. Blender IK denetleyicileri ve B-Bone çözümü çalışma zamanında birebir oynatılmaz. Birinci şahıs elleri ek büküm almaz.
+- İki ayrıntı seviyesini üretirken kayıtlı nötr dosyayı kullan. Kaynağı yeniden oluşturmak için Blender 5.3 ile depo kökünden aşağıdaki komutları çalıştır. İlk komuttaki iki yolu yerel dosyalara göre değiştir. Dokuları yenilemek gerekirse önce HD v002 sahnesinde tools/export_doom_textures.py çalıştır.
+
+```powershell
+blender -b --factory-startup --disable-autoexec "R-G_Rig_v1.0.blend" --python-exit-code 1 --python tools/rig/rg_doom.py -- "Doctor_Doom_HD_v002.blend"
+blender -b --factory-startup --disable-autoexec rigs/AgeOfDoom-RG-Doom.blend --python-exit-code 1 --python tools/rig/check_rg_doom.py
+blender -b --factory-startup --disable-autoexec rigs/AgeOfDoom-RG-Doom.blend --python-exit-code 1 --python tools/export_doom.py
+.\gradlew.bat build
+```

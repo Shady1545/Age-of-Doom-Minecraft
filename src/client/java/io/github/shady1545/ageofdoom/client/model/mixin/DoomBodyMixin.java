@@ -28,7 +28,7 @@ abstract class DoomBodyMixin {
         var player = level == null ? null : level.getEntity(s.id);
         if (player == null || !"ageofdoom:doom_v1".equals(HeroApi.heroOf(player))) return true;
         model.setupAnim(s);
-        return !DoomMesh.submit(out, pose, s.distanceToCameraSq > 256 ? 1 : 0, light, overlay, color,
+        return !DoomMesh.submit(out, pose, s.distanceToCameraSq > 256 ? 1 : 0, light, overlay, color, s,
             model.head, model.body, model.rightArm, model.leftArm, model.rightLeg, model.leftLeg);
     }
 }

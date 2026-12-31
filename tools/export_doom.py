@@ -1,4 +1,4 @@
-"""Run Blender in background with the supplied v002 blend open, from repo root."""
+"""Run Blender in background with AgeOfDoom-RG-Doom.blend open, from repo root."""
 from pathlib import Path
 import bpy
 import gzip
@@ -6,35 +6,36 @@ import struct
 from collections import defaultdict
 
 root = Path("src/client/resources/assets/ageofdoom")
-textures = root / "textures/entity"
-textures.mkdir(parents=True, exist_ok=True)
-names = ["Skin", "Kask", "Kumas", "Aksesuar"]
-images = [bpy.data.images[f"Doom_{name}_4096.png"] for name in names]
-for index, src in enumerate(images):
-    src.scale(2048, 2048)
-    src.filepath_raw = str((textures / f"doom_{index}.png").resolve())
-    src.file_format = 'PNG'
-    if index in (1, 2):
-        # Leave headroom for the runtime steel shading and compensate for the
-        # loss of Blender studio lighting on the hood. Preserve original UVs.
-        scene = bpy.context.scene
-        scene.view_settings.view_transform = 'Standard'
-        scene.view_settings.look = 'None'
-        scene.view_settings.exposure = 1.65 if index == 1 else .55
-        scene.render.image_settings.file_format = 'PNG'
-        scene.render.image_settings.color_mode = 'RGB'
-        scene.render.image_settings.color_depth = '8'
-        src.save_render(src.filepath_raw, scene=scene)
-    else:
-        src.save()
-
+images = [bpy.data.images[f'doom_{i}.png'] for i in range(4)]
 # Minecraft player pivots in Blender world units. Local Y points down, front is -Z.
 pivots = dict(head=(0, 1.5), body=(0, 1.5), arm_r=(-5/16, 22/16),
-              arm_l=(5/16, 22/16), leg_r=(-1.9/16, .75), leg_l=(1.9/16, .75))
-objects = [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.name != 'Zemin']
+              arm_l=(5/16, 22/16), leg_r=(-1.9/16, .75), leg_l=(1.9/16, .75), cape=(0, 1.5))
+objects = list(bpy.data.collections['Doom HD • v002'].objects)
 assert len(objects) == 38
 for obj in objects:
     obj.modifiers.clear()
+    # Convert R-G's .061 units per pixel to Minecraft's 1/16.
+    obj.parent = None
+    obj.matrix_world.identity()
+    for v in obj.data.vertices:
+        v.co /= .061*16
+    obj.data.update()
+
+
+def binding(obj):
+    groups = {g.name for g in obj.vertex_groups}
+    if 'head' in groups:
+        return 'head', None
+    if 'Cape' in groups:
+        return 'cape', 'Cape'
+    for side in ('R','L'):
+        for limb in ('Arm','Leg'):
+            lower = f'{side}_{limb}_Bottom'
+            if lower in groups:
+                return f'{limb.lower()}_{side.lower()}', lower
+    assert groups <= {'Hip','Chest','bend'} and groups, groups
+    return 'body', 'Hip'
+
 
 reference = bpy.data.objects["Maske"].copy()
 reference.data = reference.data.copy()
@@ -44,7 +45,7 @@ for lod, ratio in enumerate((.21, .042)):
     groups = defaultdict(bytearray)
     for obj in objects:
         count = len(obj.data.loop_triangles)
-        if count > 100:
+        if count > 100 and obj.name != 'Govde':
             modifier = obj.modifiers.new("Runtime detail", 'DECIMATE')
             detail = (.31, .065)[lod] if obj.name == "Maske" else ratio
             modifier.ratio = max(detail, 48 / count)
@@ -61,7 +62,8 @@ for lod, ratio in enumerate((.21, .042)):
         material = obj.material_slots[0].material
         tex = next(images.index(n.image) for n in material.node_tree.nodes
                    if n.type == 'TEX_IMAGE' and n.image in images)
-        part = obj.vertex_groups[0].name
+        part, child = binding(obj)
+        index = obj.vertex_groups[child].index if child and child in obj.vertex_groups else -1
         px, pz = pivots[part]
         batch = groups[(list(pivots).index(part), tex)]
         normals = mesh.corner_normals
@@ -77,11 +79,17 @@ for lod, ratio in enumerate((.21, .042)):
                     normal = triangle.normal
                 nx, ny, nz = normal.normalized()
                 u, v = uv[loop].uv
-                batch.extend(struct.pack(">8f", x-px, pz-z, y, u, 1-v, nx, -nz, ny))
+                if obj.name == 'Govde':
+                    # Chest and hip endpoints of the R-G bend curve.
+                    t = min(1., max(0., (21-16*z)/6))
+                    w = t*t*(3-2*t)
+                else:
+                    w = next((g.weight for g in vertex.groups if g.group == index), 0.)
+                batch.extend(struct.pack(">9f", x-px, pz-z, y, u, 1-v, nx, -nz, ny, w))
         obj.modifiers.clear()
     with gzip.GzipFile(root / f"doom_{lod}.mesh.gz", "wb", mtime=0) as out:
-        out.write(struct.pack(">4sI", b"AOD1", len(groups)))
+        out.write(struct.pack(">4sI", b"AOD2", len(groups)))
         for (bone, tex), data in sorted(groups.items()):
-            out.write(struct.pack(">BBI", bone, tex, len(data)//32))
+            out.write(struct.pack(">BBI", bone, tex, len(data)//36))
             out.write(data)
-    print("LOD", lod, sum(map(len, groups.values()))//96, "triangles")
+    print("LOD", lod, sum(map(len, groups.values()))//108, "triangles")
