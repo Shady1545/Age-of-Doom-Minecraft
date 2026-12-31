@@ -24,6 +24,12 @@ bpy.context.view_layer.objects.active = rig
 rig.select_set(True)
 groups = {g:data.collections.new(g) for g in ['Body','FK','IK','Cape','Mechanism']}
 groups['Mechanism'].is_visible = False
+groups['Secondary']=data.collections.new('Secondary')
+groups['Secondary'].is_visible=False
+cache=bpy.data.objects.new('AOD_MotionCache',None)
+asset.objects.link(cache)
+cache.empty_display_size=.001
+cache.hide_select=True
 bpy.ops.object.mode_set(mode='EDIT')
 def v(*p):
     return Vector(p)/16
@@ -46,6 +52,8 @@ bone('waist',(0,0,16),(0,0,20),'pelvis','Body',(4.45,0,2.6),(0,1,0))
 bone('chest',(0,0,20),(0,0,24),'waist','Body',(4.45,0,2.6),(0,1,0))
 bone('head',(0,0,24),(0,0,32),'chest','Body',(4.6,0,4.6),(0,8.35,0))
 bone('cape',(0,2.2,23),(0,3.7,9),'chest','Cape',(3.7,0,.5),(0,13,0))
+bone('spring_chest',(0,-2,21),(0,-2,22),'chest','Secondary')
+bone('spring_hips',(0,2,13),(0,2,14),'pelvis','Secondary')
 for suffix, sign in [('l',1),('r',-1)]:
     x=sign*5
     bone('shoulder_'+suffix,(x,0,22),(x,0,23),'chest','Mechanism')
@@ -80,6 +88,25 @@ def drive(owner,path,idx,key,expr='v'):
 
 prop('Profile',0.,0.,1.,'0 = Erkek (4 px), 1 = Kadın (3 px)')
 prop('Height',1.,.75,1.4,'Uniform overall scale')
+prop('Motion',1.,0.,1.,'Secondary motion level')
+prop('Rigid_armor',0.,0.,1.,'1 = lock both springs')
+prop('Mass',1.,.5,2.,'Effective mass, bake again after editing')
+prop('Stiffness',1.,.5,2.,'Spring stiffness, bake again after editing')
+prop('Damping',.59,.35,1.,'Damping ratio, bake again after editing')
+for region in ('chest','hips'):
+    prop('Motion_'+region,.8,0.,1.,'Independent local motion level')
+    for axis in range(3):
+        name=region+str(axis)
+        cache[name]=0.
+        d=rig.pose.bones['spring_'+region].driver_add('location',axis).driver
+        for varname,obj,key in [('disp',cache,name),('profile',rig,'Profile'),('gain',rig,'Motion'),
+                                ('localgain',rig,'Motion_'+region),('armor',rig,'Rigid_armor')]:
+            var=d.variables.new()
+            var.name=varname
+            var.type='SINGLE_PROP'
+            var.targets[0].id=obj
+            var.targets[0].data_path='["'+key+'"]'
+        d.expression='disp*profile*gain*localgain*(1-armor)'
 for axis in range(3):
     drive(rig,'scale',axis,'Height')
 for suffix,sign in [('l',1),('r',-1)]:
@@ -159,7 +186,18 @@ def section(x,sx,rows,joints,default):
             ring.append(len(verts))
             verts.append(v(x+dx,dy,z))
             slim.append(v(sx+dx*sw/width,dy*sd/depth,z))
-            weights.append(w)
+            local=w.copy()
+            if default=='pelvis':
+                # Transfer only the surface under the flexible panels, never the spine.
+                front=dy<0
+                parent,spring,center,radius=('chest','spring_chest',21.32,2.25) if front else ('pelvis','spring_hips',13.45,1.73)
+                falloff=max(0.,1-abs(z-center)/radius)
+                amount=falloff*local.get(parent,0.)*(.94 if abs(dx)<a else .46)
+                if amount:
+                    local[parent]-=amount
+                    local[spring]=amount
+                    slim[-1].y+=(-.52 if front else .43)*amount/16
+            weights.append(local)
         if previous:
             for i in range(8):
                 m=color
@@ -257,5 +295,6 @@ for area in bpy.context.screen.areas:
     sp.overlay.show_floor=False
     sp.overlay.show_axis_x=sp.overlay.show_axis_y=False
 bpy.data.texts.new('README').write((base/'rigs/README.md').read_text(encoding='utf8'))
+bpy.data.texts.new('Bake Motion.py').write((base/'tools/rig/bake_motion.py').read_text(encoding='utf8'))
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(base/'rigs/AgeOfDoom-V1.blend'),compress=True)

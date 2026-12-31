@@ -7,3 +7,11 @@ Blender 5.3 dosyası Pose Mode ile açılır. Ön yön -Y, yukarı +Z. 16 piksel
 - FK varsayılandır. IK için Armature Data Properties → Bone Collections bölümünde IK grubunu göster. Object Properties → Custom Properties altında ilgili IK_arm_l, IK_arm_r, IK_leg_l veya IK_leg_r değerini 1 yap. Altın kutuyu G ile taşı. Pole kutusu dirseğin veya dizin yönünü seçer. FK için değeri 0 yap. Otomatik poz eşleme yok. Geçişte hedefleri önce hizala.
 - Cape koleksiyonu isteğe bağlı bir bağlantı kemiği içerir. Prova modelinde pelerin, parmak ve yüz animasyonu yoktur.
 - Dosya animasyon hazırlamak için bağımsız bir Blender varlığıdır. Oyun modeli ve klipleri henüz bu iskelete bağlanmadı.
+
+## Kadın profili · ikincil hareket
+
+`AgeOfDoom-V1.blend` boş çalışma dosyasıdır. `AgeOfDoom-Motion.blend` dosyasında Space ile 72 karelik koşu ve sıçrama denemesini oynat. Örnek hazır anahtar karelerle çalışır. Otomatik Python yürütme izni gerekmez.
+
+1. AOD_Rig → Object Properties → Custom Properties bölümünde Profile = 1 seç. Motion_chest göğüs, Motion_hips kalça kuvvetidir. Motion ikisini birlikte kontrol eder. Motion = 0, Profile = 0 veya Rigid_armor = 1 hareketi kapatır. Bunlar anında uygulanır. Rigid_armor elle ayarlanır.
+2. Yeni animasyon veya zaman aralığı için Scripting → Text Editor içinden gömülü Bake Motion.py metnini seç ve Alt+P ile çalıştır. Her klip için ayrı bir dosya kopyası kullan. Betik yalnızca AOD_MotionCache üzerindeki ikincil hareket kaydını yeniler. Ana poz anahtarlarını değiştirmez. Kaydetmeden önce sonucu kontrol et.
+3. Mass (kütle), Stiffness (yay sertliği), Damping (sönüm), kare hızı veya ana pozlar değişince hesabı yeniden çalıştır. Model, göğüs ve pelvisin dünya uzayındaki ivmesini kullanır. Kumaş çarpışması hesaplamaz. Sert panellere bağlarken hareketi kapat.
