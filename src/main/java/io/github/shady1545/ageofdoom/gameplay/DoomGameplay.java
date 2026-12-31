@@ -66,7 +66,6 @@ public final class DoomGameplay {
         DoomMoments.register(new RenderedVisuals());
         CancelHoldPayload.register();
         DEFENSE.register();
-        SuitHealth.register();
         ServerTickEvents.END_SERVER_TICK.register(DoomGameplay::tick);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> ABILITIES.forEach(Ability::clear));
     }
@@ -111,7 +110,6 @@ public final class DoomGameplay {
         for (Ability a : ABILITIES) {
             a.tick(server);
         }
-        SuitHealth.tick(server);
     }
 
     /** Short line above the hotbar, translated by the client. */

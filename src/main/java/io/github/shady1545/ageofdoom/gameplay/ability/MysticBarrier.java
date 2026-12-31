@@ -78,7 +78,9 @@ public final class MysticBarrier implements Ability, Defense {
     public float take(ServerPlayer doom, Hit hit) {
         double strength = CoreBridge.bar(doom, DoomIds.BAR_BARRIER);
         double taken = Math.min(strength, hit.amount());
-        CoreBridge.spend(doom, DoomIds.BAR_BARRIER, taken);
+        if (!CoreBridge.spend(doom, DoomIds.BAR_BARRIER, taken)) {
+            return hit.amount();
+        }
         Vec3 center = Targeting.center(doom);
         Vec3 origin = hit.origin();
         Vec3 way = origin == null ? new Vec3(0.0, 1.0, 0.0) : origin.add(0.0, 1.0, 0.0).subtract(center);

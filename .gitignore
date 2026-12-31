@@ -11,3 +11,4 @@ out/
 *.log
 hs_err_pid*
 .env
+/Core/*.jar

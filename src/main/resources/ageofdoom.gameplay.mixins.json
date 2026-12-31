@@ -4,9 +4,6 @@
   "package": "io.github.shady1545.ageofdoom.mixin.gameplay",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "CoreDamageMixin",
-    "CoreGuardMixin",
-    "LivingEntityAccessor",
     "SensingMixin"
   ],
   "injectors": {

@@ -1,6 +1,5 @@
 package io.github.shady1545.ageofdoom.gameplay.core;
 
-import com.google.gson.JsonObject;
 import io.github.shady1545.ageofdoom.gameplay.DoomIds;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -10,13 +9,9 @@ import mvhc.combat.DamageFlow;
 import mvhc.config.ServerPolicy;
 import mvhc.core.HeroCombat;
 import mvhc.core.anim.ClipPlayback;
-import mvhc.core.combat.Combat;
 import mvhc.core.gore.HitZones;
-import mvhc.logic.Moves;
-import mvhc.logic.Session;
 import mvhc.net.Net;
 import mvhc.runtime.HeroRuntime;
-import mvhc.runtime.Live;
 import mvhc.runtime.Sockets;
 import mvhc.status.Status;
 import mvhc.status.Statuses;
@@ -62,10 +57,6 @@ public final class CoreBridge {
 
     // --- damage ------------------------------------------------------------------------------------------------
 
-    public static String damageType(DamageSource source) {
-        return DamageFlow.typeOf(source);
-    }
-
     public static boolean isPhysical(String type) {
         return PHYSICAL.contains(type);
     }
@@ -81,10 +72,6 @@ public final class CoreBridge {
 
     public static boolean hurt(LivingEntity target, DamageSource source, float amount, String type) {
         return DamageFlow.hurt(target, source, amount, type);
-    }
-
-    public static boolean dodging(ServerPlayer p) {
-        return Combat.dodging(p);
     }
 
     // --- status ------------------------------------------------------------------------------------------------
@@ -109,52 +96,39 @@ public final class CoreBridge {
     // --- moves, bars and cooldowns -----------------------------------------------------------------------------
 
     public static boolean moveActive(ServerPlayer p, String ability) {
-        Session s = Live.session(p);
-        return s != null && s.active.on(ability);
+        return HeroApi.active(p, ability);
     }
 
     /** Ends a toggle or hold move. Core then reports it through {@code HeroApi.onMoveToggled} with this reason. */
     public static void stopMove(ServerPlayer p, String ability, String reason) {
-        Session s = Live.peek(p);
-        if (s != null) {
-            Live.stop(p, s, ability, reason);
-        }
+        HeroApi.stop(p, ability, reason);
     }
 
     public static double bar(ServerPlayer p, String bar) {
         return HeroApi.bar(p, bar);
     }
 
-    public static void spend(ServerPlayer p, String bar, double amount) {
-        Session s = Live.session(p);
-        if (s != null) {
-            Live.bar(p, s, bar, m -> m.spend(Math.min(amount, m.value()), Live.now(p)));
-        }
+    public static boolean spend(ServerPlayer p, String bar, double amount) {
+        return HeroApi.spend(p, bar, amount);
     }
 
     /** Gives back the energy cost of an ability that could not happen. */
     public static void refund(ServerPlayer p, String ability) {
-        Session s = Live.session(p);
-        JsonObject move = Live.ability(DoomIds.HERO, ability);
-        Moves.Cost cost = move == null ? null : Moves.cost(move);
-        if (s != null && cost != null) {
-            Live.bar(p, s, cost.bar(), m -> m.gain(cost.amount()));
-        }
+        HeroApi.refund(p, ability, false);
     }
 
     public static void cooldown(ServerPlayer p, String ability, int ticks) {
-        HeroRuntime.cooldown(p, ability, ticks);
+        HeroApi.cooldown(p, ability, ticks);
     }
 
     public static long cooldownLeft(ServerPlayer p, String ability) {
-        return HeroRuntime.cooldownLeft(p, ability);
+        return HeroApi.cooldownLeft(p, ability);
     }
 
     // --- show --------------------------------------------------------------------------------------------------
 
     public static void animate(ServerPlayer p, String ability, String clip, boolean loop) {
-        HeroRuntime.cue(p, "anim", DoomIds.PACK + ":" + clip, loop ? 1.0f : 0.0f);
-        ClipPlayback.start(p, DoomIds.PACK, clip, ability, 1.0);
+        HeroApi.playAnimation(p, DoomIds.PACK, clip, ability, loop);
     }
 
     /**

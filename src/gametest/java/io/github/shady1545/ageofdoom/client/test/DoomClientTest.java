@@ -50,7 +50,7 @@ public final class DoomClientTest implements FabricClientGameTest {
             world.getConnection().waitForChunksDownload();
             this.server = world.getServer();
             this.doom = this.server.computeOnServer(s -> world.getConnection().getServerPlayer());
-            this.c.waitTicks(70); // like a player who has settled in, see SuitHealth
+            this.c.waitTicks(70);
             this.server.runOnServer(s -> {
                 this.doom.setGameMode(GameType.SURVIVAL);
                 this.doom.setItemSlot(EquipmentSlot.HEAD, PackItems.buildStack(DoomIds.PACK, "doom_mask", 1));

@@ -2,6 +2,7 @@
   "name": "ageofdoom.hero.doom_v1",
   "description": "ageofdoom.hero.doom_v1.description",
   "color": "2FC477",
+  "health_scaling": "ratio",
   "mastery": false,
   "suit_up": {"style": "plates", "ticks": 40, "ease": "in_out", "color": "4DFF9A", "fx": "suit_up"},
   "suit_down": {"style": "plates", "ticks": 24, "ease": "in", "color": "4DFF9A"},

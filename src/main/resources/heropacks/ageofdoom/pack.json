@@ -3,7 +3,7 @@
   "name": "Age of Doom",
   "format": 4,
   "version": "0.1.0",
-  "mvhc_min": "2.1.1",
+  "mvhc_min": "2.2.0",
   "author": "Shady1545",
   "description": "Victor von Doom's first armor and his ten abilities. Gameplay code is in the Age of Doom mod.",
   "creative_tabs": [{"id": "doom", "name": "ageofdoom.tab.doom", "icon_item": "ageofdoom:doom_mask", "order": 20}]

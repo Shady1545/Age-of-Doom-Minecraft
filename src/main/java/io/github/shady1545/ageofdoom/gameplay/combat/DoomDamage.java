@@ -17,8 +17,6 @@ public final class DoomDamage {
     public static final ResourceKey<DamageType> SOUL =
             ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(AgeOfDoom.MOD_ID, "soul"));
 
-    private static boolean reflecting;
-
     private DoomDamage() {
     }
 
@@ -39,16 +37,6 @@ public final class DoomDamage {
 
     /** Energy sent back by Energy Counter. While it lands, no other counter may send it back again. */
     public static boolean reflected(ServerPlayer doom, LivingEntity target, float amount) {
-        boolean before = reflecting;
-        reflecting = true;
-        try {
-            return plain(doom, target, amount, "energy");
-        } finally {
-            reflecting = before;
-        }
-    }
-
-    public static boolean isReflecting() {
-        return reflecting;
+        return CoreBridge.withoutHitZones(target, () -> mvhc.api.Defense.reflect(doom, target, amount, "energy"));
     }
 }

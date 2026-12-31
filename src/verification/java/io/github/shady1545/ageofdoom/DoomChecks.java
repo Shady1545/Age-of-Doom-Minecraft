@@ -36,7 +36,7 @@ public final class DoomChecks {
         checkNetwork();
         checkModel(Path.of(args[2]));
         var fixture = new HashMap<String, byte[]>();
-        fixture.put("pack.json", "{\"name\":\"Doom test\",\"format\":4,\"mvhc_min\":\"2.1.1\"}".getBytes());
+        fixture.put("pack.json", "{\"name\":\"Doom test\",\"format\":4,\"mvhc_min\":\"2.2.0\"}".getBytes());
         fixture.put("heroes/doom_v1.json", "{\"id\":\"doom_v1\",\"name\":\"Test\"}".getBytes());
         validate(fixture);
         fixture.put("heroes/doom_v1.json", "{\"id\":\"doom_v1\",\"name\":\"Test\",\"appearance\":{\"mode\":\"skin\",\"texture\":\"ageofdoom:textures/missing.png\"}}".getBytes());

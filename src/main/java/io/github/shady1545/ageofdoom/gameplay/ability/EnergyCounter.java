@@ -86,7 +86,7 @@ public final class EnergyCounter implements Ability, Defense {
         CoreBridge.follow(doom, this.id(), "counter_absorb", false);
         CoreBridge.fx(doom, "counter_absorb", palm, origin, 1.0f);
         CoreBridge.sfx(doom.level(), "counter_absorb", palm, 1.0f, 1.0f);
-        if (hit.source().getEntity() instanceof LivingEntity attacker && attacker != doom && !DoomDamage.isReflecting()) {
+        if (hit.source().getEntity() instanceof LivingEntity attacker && attacker != doom && !hit.reflected()) {
             float amount = Math.min(hit.amount(), COUNTER_MAX_PER_USE - stance.returned);
             if (amount > 0.0f) {
                 stance.returned += amount;

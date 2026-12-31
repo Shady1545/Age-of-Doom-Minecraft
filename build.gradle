@@ -19,6 +19,18 @@ def coreJar = file("Core/multiverseheroes-core-fabric-${minecraft_version}-${cor
 if (!coreJar.isFile()) {
     throw new GradleException("Missing Multiverse Heroes Core: ${coreJar}")
 }
+new java.util.zip.ZipFile(coreJar).withCloseable { archive ->
+    def entry = archive.getEntry('fabric.mod.json')
+    if (entry == null) {
+        throw new GradleException("Expected Fabric Core. No fabric.mod.json in ${coreJar.name}")
+    }
+    def mod = archive.getInputStream(entry).withCloseable { stream ->
+        new groovy.json.JsonSlurper().parse(stream)
+    }
+    if (mod.id != 'mvhc' || mod.version != project.core_version) {
+        throw new GradleException("Expected mvhc ${project.core_version}, got ${mod.id} ${mod.version}")
+    }
+}
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
