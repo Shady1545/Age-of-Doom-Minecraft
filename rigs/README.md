@@ -27,3 +27,9 @@ Blender 5.3 ile depo kökünde yeniden üretmek için aşağıdaki komutta yerel
 ```powershell
 blender -b --factory-startup --disable-autoexec rigs/AgeOfDoom-V1.blend --python-exit-code 1 --python tools/rig/walk.py -- "Anjello Rig v3.4.c4d"
 ```
+
+### New yürüyüş denemesi
+
+[New klibi](WalkNew.mp4) ve [Blender dosyası](AgeOfDoom-WalkNew.blend) aynı hızda 20 karelik döngüyü kullanır. [Karşılaştırmada](WalkCompare.gif) solda Normal, sağda New var. Yukarıdaki komutun sonuna `--new` ekleyerek ayrı dosyayı üretebilirsin.
+
+New CMotion Walk içindeki 15 kanal el ve ayak hedeflerini, gövde dönüşünü ve düşey hareketi verir. Sağ ve sol eşlemesi, eklem açıları, başın yönünü koruması ve taban düzeltmesi bu rig için yorumlandı. Cinema 4D içinde karşılaştırma yapılmadı.
