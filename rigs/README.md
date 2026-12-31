@@ -33,3 +33,17 @@ blender -b --factory-startup --disable-autoexec rigs/AgeOfDoom-V1.blend --python
 [New klibi](WalkNew.mp4) ve [Blender dosyası](AgeOfDoom-WalkNew.blend) aynı hızda 20 karelik döngüyü kullanır. [Karşılaştırmada](WalkCompare.gif) solda Normal, sağda New var. Yukarıdaki komutun sonuna `--new` ekleyerek ayrı dosyayı üretebilirsin.
 
 New CMotion Walk içindeki 15 kanal el ve ayak hedeflerini, gövde dönüşünü ve düşey hareketi verir. Sağ ve sol eşlemesi, eklem açıları, başın yönünü koruması ve taban düzeltmesi bu rig için yorumlandı. Cinema 4D içinde karşılaştırma yapılmadı.
+
+## R-G MC Rig · kadın sürümü
+
+[AgeOfDoom-RG-Female.blend](AgeOfDoom-RG-Female.blend) bağımsız Blender 5.3 şablonu. [Model](RG-Female.png) ve [kontroller](RG-Female-Controls.png). Ra-gu'nun [R-G MC Rig v1.0](https://github.com/Ra-guyt/R-G_Simple_Minecraft_Rig/tree/e141304) standart sürümünden uyarlandı. [Paketin MIT lisansı](RG-LICENSE.txt) dosyaya da gömülü. Depo bildirimi © 2025 Ra-guyt.
+
+- Slim kollar, yeni Jade Scout kaplaması ve iki gövde katmanına uygulanan kadın profili. Yüz kontrolleri gizli. Kaynak iskeletin eklemleri ve IK/FK düzeni korundu. Hip ve Chest gövde eğrisini kontrol eder. 16 segmentli bend kemiği bu iki ucu birleştirir. Eski AOD klipleri farklı kemik adları kullanır.
+- Şablonda hazır yürüyüş yok. Pozlarını anahtarla, kare aralığını ayarla. Text Editor içinde Bake RG Motion.py dosyasını seçip Alt+P ile çalıştır. Genel otomatik Python yürütme izni gerekmez. Her poz veya zamanlama değişikliğinden sonra yinele. Hesaplanan hareket AOD_RG_Cache üzerinde saklanır.
+- AOD_RG_Female → Object Properties → Custom Properties altında Motion, Chest_strength ve Hip_strength anlık etkiyi ayarlar. Rigid_armor = 1 iki bölgeyi de sabitler. Mass, Stiffness ve Damping için yeniden hesaplama gerekir.
+- Sıfırdan üretmek için depo kökünde aşağıdaki komutları kullan. İlk komutta orijinal dosyanın yolunu belirt. İkinci komut geçici sahnede 60 karelik test yapar, diske poz yazmaz.
+
+```powershell
+blender -b --factory-startup --disable-autoexec "R-G_Rig_v1.0.blend" --python-exit-code 1 --python tools/rig/rg_female.py
+blender -b --factory-startup --disable-autoexec rigs/AgeOfDoom-RG-Female.blend --python-exit-code 1 --python tools/rig/check_rg.py
+```
